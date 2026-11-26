@@ -1,12 +1,6 @@
 import type { ApiErrorItem, ApiResponse } from '@/types/api';
 
-const BASE_URL =
-  typeof window === 'undefined'
-    ? (process.env.BACKEND_URL ?? 'http://localhost:5000/api').replace(
-        /\/+$/,
-        '',
-      )
-    : '/api';
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api';
 
 export class ApiError extends Error {
   constructor(
