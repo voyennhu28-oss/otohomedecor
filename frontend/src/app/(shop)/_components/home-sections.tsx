@@ -1,12 +1,7 @@
-import { SectionTitle } from '@/components/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  getFeaturedProducts,
-  getShowcaseCollections,
-} from '@/features/catalog/queries';
+import { getFeaturedProducts } from '@/features/catalog/queries';
 
 import { ArrowLink } from './arrow-link';
-import { CollectionShowcase } from './collection-showcase';
 import { ProductRail } from '@/features/products/components/product-rail';
 
 export async function FeaturedProducts() {
@@ -48,49 +43,6 @@ export function FeaturedProductsSkeleton() {
           <Skeleton className='h-4 w-1/3 rounded-sm' />
         </div>
       ))}
-    </div>
-  );
-}
-
-export async function CollectionsSection() {
-  const collections = await getShowcaseCollections();
-  if (!collections || collections.length === 0) return null;
-
-  return (
-    <section
-      aria-labelledby='bo-suu-tap-title'
-      className='container mx-auto px-6 py-14 md:py-20'
-    >
-      <div className='mb-12 grid gap-6 md:mb-16 md:grid-cols-12 md:items-end'>
-        <SectionTitle
-          id='bo-suu-tap-title'
-          serif='Bộ sưu tập'
-          caps='của xưởng'
-          stacked
-          className='reveal md:col-span-6'
-        />
-        <p className='max-w-prose reveal text-base leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8'>
-          Mỗi bộ sưu tập kể một câu chuyện về biển, về phố cổ hay một mùa lễ
-          hội, được ghép từ những loại vỏ hợp với tinh thần ấy.
-        </p>
-      </div>
-      <CollectionShowcase collections={collections} />
-    </section>
-  );
-}
-
-export function CollectionsSkeleton() {
-  return (
-    <div
-      role='status'
-      aria-label='Đang tải bộ sưu tập'
-      className='container mx-auto grid gap-6 px-6 py-14 md:grid-cols-2 md:py-20 lg:grid-cols-12'
-    >
-      <Skeleton className='aspect-4/3 rounded-lg md:col-span-2 lg:col-span-7' />
-      <div className='grid gap-6 lg:col-span-5'>
-        <Skeleton className='aspect-16/9 rounded-lg' />
-        <Skeleton className='aspect-16/9 rounded-lg' />
-      </div>
     </div>
   );
 }

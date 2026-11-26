@@ -18,12 +18,12 @@ export type BlogPost = {
 const POSTS: BlogPost[] = [
   {
     slug: 'dau-chan-rua',
-    title: 'Dấu chân rùa: góp một hành trình về biển',
+    title: 'Dấu Chân Rùa – Hành trình gửi trao điều tử tế',
     excerpt:
-      'O The o khởi động dự án cộng đồng chung tay bảo tồn rùa biển Côn Đảo, dự kiến trích 10.000đ từ mỗi sản phẩm.',
+      'O THE o khởi động dự án cộng đồng chung tay bảo tồn rùa biển Côn Đảo, dự kiến trích 10.000đ từ mỗi combo đủ điều kiện.',
     category: 'Dự án cộng đồng',
     publishedAt: '2026-11-20',
-    readingMinutes: 3,
+    readingMinutes: 2,
     cover: {
       src: '/images/dau-chan-rua-bien.jpg',
       alt: 'Rùa biển con bò về phía biển trên bãi cát lúc hoàng hôn, để lại dấu chân trên cát',
@@ -31,122 +31,135 @@ const POSTS: BlogPost[] = [
     content: [
       {
         type: 'p',
-        text: 'Đèn của O The o được làm từ vỏ sò, nên biển luôn là nơi bắt đầu của mỗi chiếc đèn. Dấu chân rùa là cách cửa hàng gửi lại một chút cho biển.',
+        text: 'Mỗi chiếc đèn của O THE o bắt đầu từ những chiếc vỏ biển. Dấu Chân Rùa là cách chúng tôi gửi lại một điều tốt đẹp cho biển, qua dự án cộng đồng bảo tồn rùa biển Côn Đảo.',
       },
-      { type: 'h2', text: 'Dự án là gì' },
+      { type: 'h2', text: 'Một món quà nhỏ, thêm một điều tốt đẹp' },
+      {
+        type: 'quote',
+        text: 'O THE o dự kiến trích 10.000 đồng từ mỗi combo đủ điều kiện để đóng góp cho hoạt động bảo tồn rùa biển tại Côn Đảo.',
+      },
       {
         type: 'p',
-        text: 'Dấu chân rùa là dự án cộng đồng chung tay bảo tồn rùa biển Côn Đảo. Với mỗi sản phẩm bán ra, O The o dự kiến trích 10.000đ cho hành trình bảo tồn rùa biển.',
+        text: 'Bạn không cần làm thêm điều gì: mỗi combo đủ điều kiện bạn chọn đã là một phần của hành trình.',
+      },
+      { type: 'h2', text: 'Hành trình ba chặng' },
+      {
+        type: 'p',
+        text: 'Dự án mượn hành trình của một chú rùa con để đặt tên cho ba chặng: ẤP – những ngày trứng nằm yên trong cát, NỞ – khoảnh khắc chào đời, và CHẠM SÓNG – lúc rùa con trở về với biển. Hoạt động cụ thể của từng chặng sẽ được cập nhật khi dự án chính thức triển khai.',
+      },
+      { type: 'h2', text: 'Bạn có thể góp sức thêm' },
+      {
+        type: 'ul',
+        items: [
+          'Chia sẻ câu chuyện rùa biển với bạn bè và người thân.',
+          'Khi đi biển, giữ bãi cát sạch và không làm phiền nơi rùa lên đẻ trứng.',
+          'Chọn một combo đủ điều kiện làm quà tặng: món quà đến tay người nhận, một phần gửi về biển.',
+        ],
+      },
+      { type: 'h2', text: 'Minh bạch đóng góp' },
+      {
+        type: 'p',
+        text: 'Số combo đủ điều kiện, tổng số tiền đóng góp và từng lần chuyển sẽ được công bố cùng chứng từ ngay trên bài viết này khi dự án chính thức triển khai.',
       },
       {
         type: 'quote',
         text: 'Mỗi dấu chân nhỏ, góp một hành trình lớn trở về biển.',
       },
-      { type: 'h2', text: 'Bạn góp sức thế nào' },
-      {
-        type: 'ul',
-        items: [
-          'Mỗi chiếc đèn bạn chọn là một phần đóng góp, không cần làm thêm gì.',
-          'Chia sẻ câu chuyện rùa biển với bạn bè và người thân.',
-          'Khi đi biển, giữ bãi cát sạch và không làm phiền nơi rùa lên đẻ trứng.',
-        ],
-      },
       {
         type: 'p',
-        text: 'Cửa hàng sẽ cập nhật tiến độ đóng góp trên blog. Nếu bạn muốn hỏi thêm về dự án, hãy nhắn cho O The o ở trang Liên hệ.',
+        text: 'Nếu bạn muốn hỏi thêm về dự án, hãy nhắn cho O THE o ở trang Liên hệ.',
       },
     ],
   },
   {
     slug: 've-sinh-bao-quan-den-vo-so',
-    title: 'Vệ sinh và bảo quản đèn vỏ sò',
+    title: 'Cách vệ sinh và bảo quản đèn vỏ sò',
     excerpt:
-      'Vài thói quen nhỏ giúp lớp vỏ giữ được màu và vân, để đèn sáng đẹp như lúc mới nhận.',
+      'Vài thói quen nhỏ giúp lớp vỏ giữ được màu và vân, để chiếc đèn đẹp như lúc mới nhận.',
     category: 'Chăm sóc',
     publishedAt: '2026-10-28',
     readingMinutes: 4,
-    cover: { alt: 'Ảnh cận: chổi lông mềm phủi bụi trên chụp đèn vỏ sò' },
+    cover: { alt: 'Ảnh cận: chổi lông mềm phủi bụi trên đèn vỏ sò' },
     content: [
       {
         type: 'p',
-        text: 'Vỏ sò là vật liệu tự nhiên, khá bền nhưng mỏng ở rìa. Chăm sóc đèn vỏ sò không khó, chỉ cần nhẹ tay và tránh vài điều dưới đây.',
+        text: 'Vỏ sò, vỏ ốc là vật liệu tự nhiên, bền nhưng mỏng ở rìa. Chăm sóc đèn không khó, chỉ cần nhẹ tay và tránh vài điều dưới đây.',
       },
-      { type: 'h2', text: 'Phủi bụi thường xuyên' },
+      { type: 'h2', text: 'Phủi bụi nhẹ nhàng' },
       {
         type: 'p',
-        text: 'Bụi bám trên vỏ làm ánh sáng đi qua bị đục. Mỗi tuần một lần, tắt đèn, chờ bóng nguội rồi dùng chổi lông mềm hoặc cọ trang điểm sạch phủi theo chiều vân vỏ.',
+        text: 'Ngắt nguồn điện trước khi vệ sinh. Dùng chổi lông mềm hoặc khăn mềm, khô phủi bụi theo chiều vân vỏ.',
       },
       {
         type: 'ul',
         items: [
-          'Không dùng khăn ướt hay xịt nước trực tiếp lên vỏ và phần điện.',
-          'Không dùng chất tẩy rửa mạnh: có thể làm mất lớp bóng tự nhiên của vỏ.',
-          'Vết bẩn khó: lau nhẹ bằng khăn hơi ẩm vắt thật khô, rồi để khô hoàn toàn trước khi bật.',
+          'Không ngâm sản phẩm trong nước hoặc sử dụng chất tẩy rửa mạnh.',
+          'Tránh va đập, làm rơi và tác động lực lên các chi tiết vỏ mỏng.',
         ],
       },
       { type: 'h2', text: 'Chọn chỗ đặt đèn' },
       {
         type: 'p',
-        text: 'Tránh đặt đèn ở nơi ẩm lâu ngày như sát vòi sen hay ban công không mái che. Độ ẩm cao làm keo ghép vỏ yếu dần và có thể sinh mốc ở mặt trong.',
+        text: 'Đặt đèn trên bề mặt bằng phẳng, khô ráo và ổn định. Tránh nơi ẩm ướt hoặc gần nguồn nhiệt mạnh.',
       },
-      { type: 'h2', text: 'Chọn bóng đèn' },
+      { type: 'h2', text: 'Khi dùng tinh dầu' },
       {
         type: 'p',
-        text: 'Nên dùng bóng LED vì ít tỏa nhiệt, giữ lớp vỏ và keo ghép bền hơn. Ánh sáng trắng ấm làm vân vỏ hiện rõ và dịu mắt hơn ánh sáng trắng lạnh.',
+        text: 'Chỉ nhỏ tinh dầu lên đá khuếch tán. Không nhỏ trực tiếp lên LED, bộ phận điện, mối keo hoặc bề mặt không được thiết kế để tiếp xúc với tinh dầu.',
       },
-      { type: 'h2', text: 'Khi vận chuyển hoặc cất đi' },
+      { type: 'h2', text: 'Khi di chuyển' },
       {
         type: 'p',
-        text: 'Cầm đèn ở phần đế hoặc khung, không nhấc ở phần vỏ. Khi cất, bọc đèn bằng giấy mềm và đặt trong hộp có chèn đệm để vỏ không va vào nhau.',
+        text: 'Giữ phần đế thay vì cầm vào các chi tiết vỏ. Ngắt nguồn điện khi không sử dụng trong thời gian dài.',
       },
     ],
   },
   {
     slug: 'chon-den-vo-so-cho-tung-goc-nha',
-    title: 'Chọn đèn vỏ sò cho từng góc nhà',
+    title: 'Chọn đèn trang trí phù hợp với góc sống của bạn',
     excerpt:
-      'Phòng khách, góc đọc sách hay bàn làm việc: mỗi nơi hợp một kiểu đèn và một độ sáng khác nhau.',
+      'Bình yên cùng NOOK, mộng mơ cùng MUSE hay tự tin khác biệt cùng AURA: mỗi góc sống hợp một tinh thần riêng.',
     category: 'Gợi ý trang trí',
     publishedAt: '2026-10-10',
-    readingMinutes: 5,
+    readingMinutes: 4,
     cover: { alt: 'Ảnh: đèn vỏ sò sáng ấm trên kệ gỗ cạnh chậu cây' },
     content: [
       {
         type: 'p',
-        text: 'Đèn vỏ sò vừa là nguồn sáng vừa là món trang trí. Khi chọn, hãy nghĩ tới cả hai: lúc bật đèn tạo không khí ra sao, và lúc tắt đèn trông thế nào giữa căn phòng.',
+        text: 'Đèn của O THE o là đèn trang trí để bàn: một điểm nhấn ngay cả khi chưa bật, và một lớp ánh sáng trắng ấm khi bạn cần. Hãy bắt đầu từ góc sống bạn muốn đặt đèn và tinh thần bạn muốn có ở đó.',
       },
-      { type: 'h2', text: 'Phòng khách' },
+      { type: 'h2', text: 'NOOK – cho góc riêng tư' },
       {
         type: 'p',
-        text: 'Phòng khách hợp với đèn treo hoặc đèn cây cỡ lớn, đặt ở góc phòng hoặc phía trên bàn trà. Một chiếc đèn nổi bật thường đẹp hơn nhiều chiếc nhỏ rải rác.',
+        text: 'Nhỏ gọn, tinh tế, nhẹ nhàng. Hợp với tủ đầu giường, bàn đọc sách, góc làm việc hay phòng ngủ: một góc nhỏ để trở về với chính mình.',
       },
-      { type: 'h2', text: 'Góc đọc sách' },
+      { type: 'h2', text: 'MUSE – cho góc sáng tạo' },
       {
         type: 'p',
-        text: 'Đèn vỏ sò cho ánh sáng tỏa dịu, hợp để tạo không khí hơn là chiếu sáng chính. Ở góc đọc sách, kết hợp đèn vỏ sò với một nguồn sáng tập trung hướng vào trang sách.',
+        text: 'Bay bổng, kết hợp tinh tế giữa các lớp vỏ sò và vỏ ốc. Hợp với bàn trang điểm, kệ sách, góc sáng tạo hay góc chill.',
       },
-      { type: 'h2', text: 'Bàn làm việc và kệ trang trí' },
+      { type: 'h2', text: 'AURA – cho điểm nhấn trung tâm' },
       {
         type: 'p',
-        text: 'Đèn bàn cỡ nhỏ đặt trên kệ hay bàn làm việc giúp góc nhà ấm hơn vào buổi tối. Chọn mẫu có đế chắc để tránh đổ khi va chạm.',
+        text: 'Tập trung vào hình khối, tối giản, sang trọng và nổi bật. Hợp với phòng khách, bàn làm việc lớn hay kệ trang trí trung tâm.',
       },
       { type: 'h2', text: 'Vài lưu ý khi chọn' },
       {
         type: 'ul',
         items: [
-          'Đo khoảng trống trước khi chọn kích thước, nhất là đèn treo.',
-          'Vỏ mỏng như sò điệp cho ánh sáng xuyên qua nhiều; vỏ dày cho ánh sáng dịu và tối hơn.',
-          'Tông gỗ, mây, vải lanh hợp với vỏ sò hơn kim loại bóng.',
-          'Chưa chắc mẫu nào hợp: chụp góc nhà và nhắn cho cửa hàng để được gợi ý.',
+          'Đèn dùng để chiếu sáng trang trí, không thay thế nguồn chiếu sáng chính trong phòng.',
+          'Chọn bề mặt đặt đèn bằng phẳng, khô ráo và ổn định.',
+          'Đá khuếch tán đi kèm cho phép bạn thêm hương thơm theo sở thích, độc lập với đèn.',
+          'Chưa chắc mẫu nào hợp: chụp góc nhà và nhắn cho cửa hàng để được tư vấn.',
         ],
       },
     ],
   },
   {
     slug: 'vi-sao-moi-chiec-den-mot-khac',
-    title: 'Vì sao không có hai chiếc đèn vỏ sò giống hệt nhau',
+    title: 'Vì sao mỗi chiếc vỏ biển đều có vẻ đẹp riêng?',
     excerpt:
-      'Sò điệp, vỏ ốc, xà cừ: mỗi loại vỏ có vân và độ trong riêng, và bàn tay người thợ làm phần còn lại.',
+      'Vỏ sò điệp, vỏ ốc, xà cừ thu hồi: mỗi chiếc vỏ có vân và hình khối riêng, và bàn tay người thợ làm phần còn lại.',
     category: 'Câu chuyện vỏ sò',
     publishedAt: '2026-09-22',
     readingMinutes: 3,
@@ -154,15 +167,15 @@ const POSTS: BlogPost[] = [
     content: [
       {
         type: 'p',
-        text: 'Khi đặt một chiếc đèn ở O The o, bạn sẽ nhận được chiếc gần giống ảnh nhưng không giống hệt. Đó không phải lỗi, mà là đặc điểm của vỏ tự nhiên.',
+        text: 'Sau khi được sử dụng trong đời sống và chế biến hải sản, những chiếc vỏ sò, vỏ ốc vẫn lưu giữ hình dáng, đường vân và vẻ đẹp tự nhiên của mình. O THE o thu hồi và tái tạo chúng thành những vật phẩm trang trí, nên chiếc đèn bạn nhận sẽ gần giống ảnh nhưng không giống hệt.',
       },
       { type: 'h2', text: 'Mỗi loại vỏ một tính cách' },
       {
         type: 'ul',
         items: [
-          'Sò điệp: vỏ mỏng, có gân tỏa ra như nan quạt, ánh sáng đi qua rất rõ vân.',
-          'Vỏ ốc: dáng xoắn, dày hơn, cho bóng đổ đẹp khi đèn bật.',
-          'Xà cừ: mặt trong óng ánh nhiều màu, đổi sắc theo góc nhìn.',
+          'Vỏ sò điệp: những đường gân tự nhiên lan tỏa theo hình quạt, tạo nên chiều sâu cho thiết kế.',
+          'Vỏ ốc: hình khối đa dạng và những đường cong tự nhiên mang đến nét sinh động cho sản phẩm.',
+          'Xà cừ: bề mặt óng ánh và sắc độ tự nhiên tạo nên những điểm nhấn tinh tế.',
         ],
       },
       { type: 'h2', text: 'Không có hai vỏ giống nhau' },

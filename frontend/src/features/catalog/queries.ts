@@ -8,7 +8,6 @@ import { ApiError } from '@/lib/api-client';
 import { catalogService } from '@/services/catalog.service';
 
 import { type CatalogQuery, toProductListParams } from './product-query';
-import { pickShowcase, SHOWCASE_LIMIT } from './showcase';
 
 export const CATALOG_TAGS = {
   products: 'catalog:products',
@@ -43,19 +42,6 @@ async function withProducts(collections: PublicCollection[]) {
   return collections.filter((_, index) => counts[index] > 0);
 }
 
-async function fetchShowcaseCollections(limit: number) {
-  'use cache';
-  cacheTag(CATALOG_TAGS.collections, CATALOG_TAGS.products);
-  try {
-    const collections = await withProducts(await catalogService.collections());
-    cacheLife('minutes');
-    return pickShowcase(collections, limit);
-  } catch {
-    cacheLife('seconds');
-    return null;
-  }
-}
-
 async function requestTimeOnFailure<T>(result: Promise<T | null>) {
   const value = await result;
   if (value === null) await connection();
@@ -64,9 +50,6 @@ async function requestTimeOnFailure<T>(result: Promise<T | null>) {
 
 export const getFeaturedProducts = (limit = 8) =>
   requestTimeOnFailure(fetchFeaturedProducts(limit));
-
-export const getShowcaseCollections = (limit = SHOWCASE_LIMIT) =>
-  requestTimeOnFailure(fetchShowcaseCollections(limit));
 
 export async function getCatalogProducts(query: CatalogQuery) {
   'use cache';

@@ -14,7 +14,7 @@ export function BrandLogo({ className, sizes, eager = false }: BrandLogoProps) {
   return (
     <Image
       src={LOGO.src}
-      alt='O The o'
+      alt='O THE o'
       width={LOGO.width}
       height={LOGO.height}
       sizes={sizes}

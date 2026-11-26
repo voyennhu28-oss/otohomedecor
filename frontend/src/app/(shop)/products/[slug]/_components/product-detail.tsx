@@ -2,8 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
+import { ArrowLink } from '@/app/(shop)/_components/arrow-link';
 import { SectionTitle } from '@/components/section-title';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  GENERAL_SPECS,
+  PACKAGE_CONTENTS,
+  PRODUCT_HIGHLIGHTS,
+} from '@/constants/brand';
 import { MATERIALS, ROOMS, STYLES } from '@/constants/catalog';
 import {
   catalogHref,
@@ -130,6 +136,16 @@ function ProductHeader({ product }: { product: ProductDetail }) {
           {product.shortDescription}
         </p>
       )}
+      <ul aria-label='Điểm nổi bật' className='flex flex-wrap gap-2'>
+        {PRODUCT_HIGHLIGHTS.map((highlight) => (
+          <li
+            key={highlight}
+            className='rounded-sm border px-3 py-1.5 text-xs text-muted-foreground'
+          >
+            {highlight}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -143,6 +159,10 @@ function ProductStory({ product }: { product: ProductDetail }) {
     { term: 'Không gian', values: product.rooms.map((item) => ROOMS[item]) },
     { term: 'Phong cách', values: product.styles.map((item) => STYLES[item]) },
     { term: 'Màu sắc', values: product.colors },
+    ...GENERAL_SPECS.filter((spec) => spec.term !== 'Vật liệu').map((spec) => ({
+      term: spec.term,
+      values: [spec.value],
+    })),
   ].filter((spec) => spec.values.length > 0);
 
   return (
@@ -157,8 +177,20 @@ function ProductStory({ product }: { product: ProductDetail }) {
           <p className='max-w-[62ch] text-base leading-relaxed whitespace-pre-line text-muted-foreground md:text-lg'>
             {product.description ??
               product.shortDescription ??
-              'Chiếc đèn được ghép tay từ vỏ tự nhiên, từng lớp vỏ được chọn và xếp riêng cho dáng đèn.'}
+              'Được chế tác thủ công từ vỏ sò và vỏ ốc thu hồi, mỗi thiết kế kết hợp vẻ đẹp tự nhiên của vật liệu biển với ánh sáng trắng ấm và đá khuếch tán hương thơm.'}
           </p>
+          <div className='flex flex-col gap-4'>
+            <h3 className='label-caps'>Trong hộp có gì</h3>
+            <ul className='flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground'>
+              {PACKAGE_CONTENTS.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className='flex flex-wrap gap-x-8 gap-y-2'>
+            <ArrowLink href='/faq'>Hướng dẫn sử dụng & bảo quản</ArrowLink>
+            <ArrowLink href='/contact'>Tư vấn chọn đèn</ArrowLink>
+          </div>
         </div>
         <div className='flex reveal flex-col gap-8 [--reveal-delay:8] lg:col-span-4 lg:col-start-9'>
           <dl className='flex flex-col'>
@@ -186,8 +218,8 @@ function ProductStory({ product }: { product: ProductDetail }) {
             </div>
           </dl>
           <p className='border-l-2 border-foreground pl-4 font-heading text-xl leading-snug italic'>
-            Mỗi chiếc làm tay nên vân vỏ sẽ khác ảnh một chút. Đó là dấu tay
-            riêng của chiếc đèn bạn nhận.
+            Mỗi đường vân không hoàn toàn giống nhau, như cách mỗi người có một
+            câu chuyện của riêng mình.
           </p>
         </div>
       </div>

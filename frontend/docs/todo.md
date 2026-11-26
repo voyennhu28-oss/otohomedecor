@@ -19,6 +19,25 @@ Phần sửa được bằng code đã làm. Những việc dưới đây cần 
 - **Vùng giao hàng**: sau khi xóa seed chưa có vùng nào, nên mọi tỉnh hiện "chưa hỗ trợ giao hàng". Tạo vùng ở `/admin/shipping-zones` (ưu tiên TP.HCM).
 - **Chính sách**: đổi trả khi vỡ, đóng gói chống vỡ, bảo hành, vận chuyển, bảo mật. Cần nội dung thật trước khi làm trang và đưa vào trang sản phẩm / footer / dải cam kết (hiện chỉ ghi những điều chắc chắn: làm tay, COD / VietQR, tư vấn). Kiểm tra nghĩa vụ thông báo website TMĐT với Bộ Công Thương.
 - **Ảnh**: ảnh hero không có chữ (ảnh hiện tại có chữ "OTHEo – Light what you feel" trùng logo); ảnh đèn tắt `public/images/anh-den-tat.png` và ảnh lúc bật chụp phòng tối; ảnh / clip cho 4 bước làm đèn.
-- **Banner "Dấu chân rùa"**: đã dựng bằng HTML (`(shop)/_components/community-banner.tsx`, ảnh `dau-chan-rua-bien.jpg` + `dau-chan-rua-logo.png`, màu `tide*` trong `globals.css`). Khi dự án chạy thật thì làm trang minh bạch số tiền đã góp, đối tác. `public/images/otheo_conrua.png` không còn dùng, có thể xóa.
+- **Banner "Dấu chân rùa"**: đã dựng bằng HTML (`(shop)/_components/community-banner.tsx`, ảnh `dau-chan-rua-bien.jpg` + `dau-chan-rua-logo.png`, màu `tide*` trong `globals.css`). Link "Tìm hiểu dự án" dẫn tới bài blog `/blog/dau-chan-rua` (nội dung trong `features/blog/posts.ts`), chờ số liệu và đối tác để cập nhật bài. `public/images/otheo_conrua.png` không còn dùng, có thể xóa.
 - **Bộ sưu tập sắp ra mắt**: hiện bộ sưu tập chưa có sản phẩm bị ẩn ở trang chủ và bộ lọc. Muốn hiện kèm nhãn "Sắp ra mắt" + "Báo tôi khi có hàng" thì cần API lưu email đăng ký.
 - **Hệ thống thiết kế**: chốt 3 cấp nút dùng chung một component (Primary / Secondary / Text link), thang khoảng cách cố định; kiểm tra tương phản chữ phụ 12px (≥ 4.5:1) và điều hướng bàn phím (header, drawer giỏ, modal địa chỉ).
+
+## Content Master Brief (26/11/2026)
+
+Nội dung brief nằm ở `src/constants/brand.ts`. Đã dùng cho trang chủ, `/about`, `/collections`, `/faq`, trang sản phẩm, blog, footer, metadata.
+
+**Admin cần nhập**
+
+- Tạo 3 bộ sưu tập slug `nook`, `muse`, `aura` (tên NOOK / MUSE / AURA), có ảnh bìa. Trang chủ và `/collections` tự ghép câu chuyện theo slug hoặc tên; chưa có thì hiện khung ảnh và link `/products?collection=<slug>`.
+- Ảnh sản phẩm: mỗi mẫu nên có cả ảnh lúc tắt và lúc bật (brief nhấn "Hai vẻ đẹp, một thiết kế"). Thẻ sản phẩm hiện chỉ dùng ảnh bìa; đổi ảnh khi hover là việc có thể làm thêm.
+
+**Brief ghi "Cần xác nhận", chưa đưa lên web**
+
+- Chính sách đổi trả, bảo hành, vận chuyển, thời gian giao.
+- Giá dự kiến 380.000đ / 650.000đ (giá lấy từ biến thể ở admin).
+- Thời gian chế tác / đặt làm riêng.
+- Thông số đế B023 và thông số riêng từng SKU (công suất, nguồn điện, độ dài dây, kích thước). Muốn hiện thành bảng cần thêm field ở backend; hiện trang sản phẩm chỉ hiện thông số chung trong `GENERAL_SPECS`.
+- Dấu Chân Rùa: đối tác bảo tồn, số tiền thực tế, điều kiện "combo đủ điều kiện", nội dung 3 chặng ẤP / NỞ / CHẠM SÓNG, chức năng tra cứu đóng góp. Bài blog hiện chỉ ghi "số liệu sẽ được công bố cùng chứng từ".
+- Hồ sơ vật liệu "Verified", nguồn thu hồi cụ thể.
+- Đội ngũ / người sáng lập.

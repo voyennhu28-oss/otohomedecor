@@ -76,7 +76,7 @@ export function ContactForm() {
         <div className='flex flex-col gap-2'>
           <h2 className='text-3xl'>Đã gửi tin nhắn</h2>
           <p className='max-w-[44ch] leading-relaxed text-muted-foreground'>
-            Cảm ơn bạn đã nhắn cho O The o. Cửa hàng sẽ trả lời qua email{' '}
+            Cảm ơn bạn đã nhắn cho O THE o. Cửa hàng sẽ trả lời qua email{' '}
             <span className='font-medium text-foreground'>
               {send.variables.email}
             </span>{' '}

@@ -4,7 +4,7 @@ import { AdminShell } from '@/components/layout/admin-shell';
 import { AuthGuard } from '@/features/auth/components/auth-guard';
 
 export const metadata: Metadata = {
-  title: { default: 'Quản trị', template: '%s | Quản trị O The o' },
+  title: { default: 'Quản trị', template: '%s | Quản trị O THE o' },
   robots: { index: false, follow: false },
 };
 

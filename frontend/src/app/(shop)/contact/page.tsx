@@ -17,7 +17,7 @@ import { ContactForm } from '@/features/contact/components/contact-form';
 export const metadata: Metadata = {
   title: 'Liên hệ',
   description:
-    'Hỏi O The o về mẫu đèn vỏ sò, kích thước, độ sáng hoặc đặt làm theo yêu cầu.',
+    'Nhắn cho O THE o để được tư vấn chọn đèn NOOK, MUSE hay AURA, cách dùng tinh dầu hoặc chọn quà tặng.',
 };
 
 type InfoItem = {
@@ -28,10 +28,10 @@ type InfoItem = {
 };
 
 const TOPICS = [
-  'Kích thước và độ sáng của từng mẫu đèn',
-  'Chọn loại vỏ trước khi đặt',
-  'Đặt làm theo kích thước hoặc màu riêng',
-  'Giao hàng, lắp đặt và bảo hành',
+  'Chọn NOOK, MUSE hay AURA cho góc sống của bạn',
+  'Cách dùng tinh dầu với đá khuếch tán',
+  'Chọn đèn làm quà tặng',
+  'Đơn hàng và giao hàng',
 ];
 
 const linkClass =
@@ -86,7 +86,7 @@ export default function ContactPage() {
         <SectionTitle
           as='h1'
           serif='Liên hệ'
-          caps='với O The o'
+          caps='với O THE o'
           stacked
           className='md:col-span-6'
         />

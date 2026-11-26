@@ -26,10 +26,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'O The o',
-    template: '%s | O The o',
+    default: 'O THE o – Handcrafted Home Décor',
+    template: '%s | O THE o',
   },
-  description: 'Đèn trang trí làm từ vỏ sò, ghép tay từng chiếc.',
+  description:
+    'Khám phá O THE o – thương hiệu Home Décor thủ công từ vỏ sò, vỏ ốc thu hồi. Đèn trang trí kết hợp ánh sáng ấm và hương thơm với ba bộ sưu tập NOOK, MUSE, AURA.',
+  applicationName: 'OTHEo',
+  openGraph: { siteName: 'OTHEo', locale: 'vi_VN', type: 'website' },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

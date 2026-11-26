@@ -177,7 +177,8 @@ function CatalogHeader({ category }: { category?: PublicCategoryNode }) {
         />
       </div>
       <p className='hidden max-w-prose text-base leading-relaxed text-muted-foreground [animation-delay:240ms] motion-safe:animate-rise sm:block md:col-span-5'>
-        {category?.description ?? 'Đèn trang trí ghép tay từ vỏ sò thật.'}
+        {category?.description ??
+          'Đèn trang trí để bàn chế tác thủ công từ vỏ sò, vỏ ốc thu hồi.'}
       </p>
     </header>
   );

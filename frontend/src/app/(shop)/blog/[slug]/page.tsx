@@ -140,7 +140,7 @@ async function PostContent({ params }: BlogPostPageProps) {
           Muốn xem những chiếc đèn trong bài, hoặc hỏi cửa hàng điều gì đó?
         </p>
         <CtaLink href='/products'>Xem các mẫu đèn</CtaLink>
-        <ArrowLink href='/contact'>Nhắn cho O The o</ArrowLink>
+        <ArrowLink href='/contact'>Nhắn cho O THE o</ArrowLink>
       </div>
 
       {related.length > 0 && (

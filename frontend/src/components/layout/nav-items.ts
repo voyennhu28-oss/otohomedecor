@@ -7,7 +7,8 @@ import {
 
 export const SHOP_NAV = [
   { href: '/products', label: 'Sản phẩm' },
-  { href: '/about', label: 'Giới thiệu' },
+  { href: '/collections', label: 'Bộ sưu tập' },
+  { href: '/about', label: 'Câu chuyện' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Liên hệ' },
 ] as const;

@@ -31,8 +31,8 @@ export function LampSwitch({ photos }: { photos: LampPhotos }) {
         <div className='flex flex-col gap-6 md:col-span-5'>
           <SectionTitle
             id='bat-den-title'
-            serif='Lúc tắt và'
-            caps='lúc bật'
+            serif='Hai vẻ đẹp'
+            caps='một thiết kế'
             stacked
           />
           <p
@@ -40,8 +40,8 @@ export function LampSwitch({ photos }: { photos: LampPhotos }) {
             className='max-w-[42ch] text-base leading-relaxed opacity-80'
           >
             {on
-              ? 'Khi bật, ánh sáng đi qua lớp vỏ mỏng và hiện rõ từng đường vân, phủ lên góc phòng một màu ấm.'
-              : 'Khi tắt, đèn vẫn là một món trang trí: vân vỏ sò và màu ngà tự nhiên, đặt trên kệ, bàn trà hay bàn làm việc đều hợp.'}
+              ? 'Khi bật, ánh sáng trắng ấm làm nổi bật các lớp vỏ, mang đến một diện mạo khác cho sản phẩm và bầu không khí ấm cúng cho góc sống.'
+              : 'Khi tắt, những đường vân và hình khối tự nhiên của vỏ biển tạo nên một vật phẩm trang trí mang nét đẹp riêng.'}
           </p>
           <Button
             variant='outline'

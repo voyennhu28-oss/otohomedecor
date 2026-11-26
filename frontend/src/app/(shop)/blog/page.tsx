@@ -5,9 +5,9 @@ import { PostCard } from '@/features/blog/components/post-card';
 import { getAllPosts } from '@/features/blog/posts';
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: { absolute: 'Cảm hứng trang trí không gian sống – O THE o' },
   description:
-    'Câu chuyện vỏ sò, cách chăm sóc đèn và gợi ý trang trí từ O The o.',
+    'Câu chuyện vỏ biển thu hồi, cách chăm sóc đèn, gợi ý chọn NOOK, MUSE, AURA cho góc sống và dự án Dấu Chân Rùa.',
 };
 
 export default function BlogPage() {

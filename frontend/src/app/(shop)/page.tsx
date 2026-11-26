@@ -1,5 +1,5 @@
 import {
-  BubbleChatIcon,
+  BulbIcon,
   PaintBrush01Icon,
   Wallet01Icon,
 } from '@hugeicons/core-free-icons';
@@ -9,42 +9,46 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 
 import { SectionTitle } from '@/components/section-title';
+import {
+  BRAND,
+  CRAFT_STEPS,
+  LINE_INTRO,
+  LINE_LAYERS,
+  MATERIAL_STORY,
+  SHELL_MATERIALS,
+} from '@/constants/brand';
 
 import { ArrowLink } from './_components/arrow-link';
 import { CommunityBanner } from './_components/community-banner';
+import { CraftSteps } from './_components/craft-steps';
 import { CtaLink } from './_components/cta-link';
+import { FindYourSoul, FindYourSoulView } from './_components/find-your-soul';
 import {
-  CollectionsSection,
-  CollectionsSkeleton,
   FeaturedProducts,
   FeaturedProductsSkeleton,
 } from './_components/home-sections';
 import { getLampPhotos } from './_components/lamp-photos';
 import { LampSwitch } from './_components/lamp-switch';
 import { Marquee } from './_components/marquee';
-import { MAKING_STEPS } from './_components/making-steps';
 
 export const metadata: Metadata = {
-  title: 'Đèn trang trí làm từ vỏ sò',
+  title: { absolute: 'O THE o – Đèn trang trí thủ công từ vỏ sò' },
   description:
-    'Đèn trang trí ghép tay từ vỏ sò thật. Khi bật, ánh sáng đi qua lớp vỏ mỏng và hiện rõ từng đường vân.',
+    'Khám phá O THE o – thương hiệu Home Décor thủ công từ vỏ sò, vỏ ốc thu hồi. Đèn trang trí kết hợp ánh sáng ấm và hương thơm với ba bộ sưu tập NOOK, MUSE, AURA.',
 };
 
-const SHELLS = [
+const SHELL_PHOTOS = [
   {
-    name: 'Sò điệp',
     src: '/images/vo-so-diep.png',
     alt: 'Vỏ sò điệp trắng có gân tỏa ra như nan quạt, viền vàng nâu',
     fit: 'object-contain p-[10%]',
   },
   {
-    name: 'Vỏ ốc',
     src: '/images/vo-oc.jpg',
     alt: 'Vỏ ốc xoắn vân nâu nằm trên bãi cát giữa bọt sóng',
     fit: 'object-cover',
   },
   {
-    name: 'Xà cừ',
     src: '/images/vo-xa-cu.png',
     alt: 'Hai vỏ ốc xà cừ xanh ngọc và trắng óng ánh trên khay gỗ',
     fit: 'object-cover',
@@ -54,18 +58,18 @@ const SHELLS = [
 const PROMISES = [
   {
     icon: PaintBrush01Icon,
-    title: 'Ghép tay từng chiếc',
-    note: 'Từ vỏ sò, vỏ ốc, xà cừ thật.',
+    title: 'Chế tác thủ công',
+    note: 'Từ vỏ sò, vỏ ốc thu hồi.',
+  },
+  {
+    icon: BulbIcon,
+    title: 'Ánh sáng & hương thơm',
+    note: 'Trắng ấm 2700K, khuếch tán hương thụ động.',
   },
   {
     icon: Wallet01Icon,
     title: 'Thanh toán linh hoạt',
     note: 'Khi nhận hàng hoặc chuyển khoản VietQR.',
-  },
-  {
-    icon: BubbleChatIcon,
-    title: 'Tư vấn trước khi đặt',
-    note: 'Hỏi kích thước, độ sáng, chọn vỏ.',
   },
 ];
 
@@ -78,7 +82,7 @@ export default function HomePage() {
         <div className='overflow-hidden'>
           <Image
             src='/images/oto_banner.png'
-            alt='Đèn trang trí vỏ sò O The o đang sáng trên bàn gỗ trong phòng khách'
+            alt='Đèn trang trí vỏ sò O THE o đang sáng trên bàn gỗ trong phòng khách'
             width={1280}
             height={720}
             sizes='(min-width: 1024px) 60vw, 100vw'
@@ -89,34 +93,35 @@ export default function HomePage() {
         </div>
         <div className='flex flex-col items-start gap-6 px-6 py-10 md:px-12 lg:px-12 lg:py-16 xl:px-20'>
           <p className='label-caps motion-safe:animate-rise' style={rise(100)}>
-            Làm thủ công
+            {BRAND.name} — {BRAND.tagline}
           </p>
           <h1
-            className='text-5xl leading-[1.05] font-medium text-balance motion-safe:animate-rise md:text-6xl xl:text-7xl'
+            className='text-5xl leading-[1.1] text-balance motion-safe:animate-rise md:text-6xl xl:text-7xl'
             style={rise(220)}
           >
-            Đèn trang trí làm từ vỏ sò
+            Một góc ấm,
+            <br />
+            <span className='italic'>muôn điều gắn kết.</span>
           </h1>
           <p
             className='max-w-[48ch] text-base leading-relaxed text-muted-foreground motion-safe:animate-rise max-lg:order-last'
             style={rise(360)}
           >
-            Mỗi chiếc đèn được ghép tay từ vỏ sò thật. Khi bật, ánh sáng đi qua
-            lớp vỏ mỏng và hiện rõ từng đường vân; khi tắt, đèn vẫn là một món
-            trang trí đẹp cho góc nhà.
+            Những thiết kế từ vỏ biển, mang ánh sáng, hương thơm và câu chuyện
+            riêng đến không gian sống của bạn.
           </p>
           <div
             className='mt-2 flex flex-col items-start gap-6 motion-safe:animate-rise'
             style={rise(500)}
           >
-            <CtaLink href='/products'>Xem các mẫu đèn</CtaLink>
-            <ArrowLink href='#bat-den'>Xem lúc đèn bật</ArrowLink>
+            <CtaLink href='/collections'>Khám phá bộ sưu tập</CtaLink>
+            <ArrowLink href='/about'>Câu chuyện {BRAND.name}</ArrowLink>
           </div>
         </div>
       </section>
 
       <ul
-        aria-label='Cam kết của cửa hàng'
+        aria-label='Điểm nổi bật'
         className='container mx-auto grid gap-x-8 gap-y-5 border-t px-6 py-8 sm:grid-cols-3'
       >
         {PROMISES.map((promise) => (
@@ -137,7 +142,57 @@ export default function HomePage() {
         ))}
       </ul>
 
-      <Marquee items={['O The o', 'nâng tầm không gian sống của bạn']} />
+      <Marquee items={[BRAND.line, `${BRAND.bigIdea}`]} />
+
+      <section
+        aria-labelledby='an-my-huong-title'
+        className='container mx-auto grid gap-12 px-6 py-14 md:py-20 lg:grid-cols-12 lg:gap-10'
+      >
+        <div className='flex reveal flex-col items-start gap-6 lg:col-span-5'>
+          <p className='label-caps text-muted-foreground'>
+            Dòng sản phẩm đầu tiên · {BRAND.lineEnglish}
+          </p>
+          <h2
+            id='an-my-huong-title'
+            className='display-caps text-5xl leading-[1.15] md:text-6xl'
+          >
+            {BRAND.line}
+          </h2>
+          <p className='font-heading text-2xl leading-snug italic'>
+            {LINE_INTRO.slogan}
+          </p>
+          {LINE_INTRO.body.map((paragraph) => (
+            <p
+              key={paragraph}
+              className='max-w-prose text-base leading-relaxed text-muted-foreground'
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+        <ol className='grid gap-6 sm:grid-cols-3 lg:col-span-6 lg:col-start-7 lg:self-end'>
+          {LINE_LAYERS.map((layer, index) => (
+            <li
+              key={layer.name}
+              className='flex reveal flex-col gap-3 border-t pt-6'
+              style={{ '--reveal-delay': index * 6 } as React.CSSProperties}
+            >
+              <span className='display-caps text-4xl'>{layer.name}</span>
+              <span className='label-caps text-muted-foreground'>
+                {layer.english}
+              </span>
+              <p className='text-sm leading-relaxed text-muted-foreground'>
+                {layer.note}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Suspense fallback={<FindYourSoulView />}>
+        <FindYourSoul />
+      </Suspense>
+
       <LampSwitch photos={getLampPhotos()} />
 
       <section
@@ -152,7 +207,7 @@ export default function HomePage() {
             stacked
           />
           <p className='max-w-[40ch] text-base leading-relaxed text-muted-foreground'>
-            Những mẫu đèn được chọn nhiều, ghép tay từ vỏ sò thật.
+            Những thiết kế được chọn nhiều trong dòng {BRAND.line}.
           </p>
           <ArrowLink href='/products'>Xem tất cả sản phẩm</ArrowLink>
         </div>
@@ -166,98 +221,78 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Suspense fallback={<CollectionsSkeleton />}>
-        <CollectionsSection />
-      </Suspense>
-
       <section
-        aria-labelledby='cach-lam-title'
-        className='container mx-auto px-6 py-14 md:py-20'
-      >
-        <div className='grid gap-6 md:grid-cols-12 md:items-end'>
-          <SectionTitle
-            id='cach-lam-title'
-            serif='Cách làm'
-            caps='một chiếc đèn'
-            stacked
-            className='reveal md:col-span-6'
-          />
-          <p className='max-w-prose reveal text-base leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8'>
-            Mỗi chiếc đèn đi qua bốn bước, đều làm bằng tay.
-          </p>
-        </div>
-
-        <ol className='mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-4'>
-          {MAKING_STEPS.map((step, index) => (
-            <li
-              key={step.title}
-              className='flex reveal flex-col gap-4 border-t pt-6'
-              style={{ '--reveal-delay': index * 6 } as React.CSSProperties}
-            >
-              <span
-                aria-hidden
-                className='font-heading text-6xl leading-none italic tabular-nums'
-              >
-                {index + 1}
-              </span>
-              <h3 className='display-caps text-xl font-semibold'>
-                {step.title}
-              </h3>
-              <p className='max-w-[38ch] text-sm leading-relaxed text-muted-foreground'>
-                {step.note}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
-        aria-labelledby='cau-chuyen-title'
+        aria-labelledby='vat-lieu-title'
         className='container mx-auto grid gap-12 px-6 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10'
       >
-        <ul className='grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-7'>
-          {SHELLS.map((shell, index) => (
+        <div className='flex reveal flex-col items-start gap-5 lg:col-span-5'>
+          <SectionTitle
+            id='vat-lieu-title'
+            serif='Câu chuyện'
+            caps='vật liệu'
+            stacked
+          />
+          <p className='font-heading text-2xl leading-snug italic'>
+            {MATERIAL_STORY.title}
+          </p>
+          {MATERIAL_STORY.body.map((paragraph) => (
+            <p
+              key={paragraph}
+              className='text-base leading-relaxed text-muted-foreground'
+            >
+              {paragraph}
+            </p>
+          ))}
+          <CtaLink href='/about' variant='outline' className='mt-2'>
+            Câu chuyện {BRAND.name}
+          </CtaLink>
+        </div>
+
+        <ul className='grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-6 lg:col-start-7'>
+          {SHELL_MATERIALS.map((shell, index) => (
             <li
               key={shell.name}
-              className='flex reveal flex-col gap-4'
+              className='flex reveal flex-col gap-3'
               style={{ '--reveal-delay': index * 8 } as React.CSSProperties}
             >
               <div className='relative aspect-square overflow-hidden rounded-lg bg-secondary'>
                 <Image
-                  src={shell.src}
-                  alt={shell.alt}
+                  src={SHELL_PHOTOS[index].src}
+                  alt={SHELL_PHOTOS[index].alt}
                   fill
-                  sizes='(min-width: 1024px) 18vw, 33vw'
-                  className={shell.fit}
+                  sizes='(min-width: 1024px) 16vw, 33vw'
+                  className={SHELL_PHOTOS[index].fit}
                 />
               </div>
-              <span className='border-b pb-4 text-center display-caps text-sm font-semibold sm:text-lg'>
+              <h3 className='display-caps text-sm sm:text-base'>
                 {shell.name}
-              </span>
+              </h3>
+              <p className='hidden text-sm leading-relaxed text-muted-foreground sm:block'>
+                {shell.note}
+              </p>
             </li>
           ))}
         </ul>
+      </section>
 
-        <div className='flex reveal flex-col items-start gap-6 lg:col-span-4 lg:col-start-9'>
+      <section
+        aria-labelledby='che-tac-title'
+        className='container mx-auto px-6 py-14 md:py-20'
+      >
+        <div className='grid gap-6 md:grid-cols-12 md:items-end'>
           <SectionTitle
-            id='cau-chuyen-title'
-            serif='Câu chuyện'
-            caps='vỏ sò'
+            id='che-tac-title'
+            serif='Quy trình'
+            caps='chế tác'
             stacked
+            className='reveal md:col-span-6'
           />
-          <p className='text-base leading-relaxed text-muted-foreground'>
-            O The o làm đèn trang trí từ vỏ sò, cùng vài món nhỏ khác cho góc
-            nhà. Vỏ sò là vỏ tự nhiên nên vân và dáng mỗi chiếc mỗi khác.
+          <p className='max-w-prose reveal text-base leading-relaxed text-muted-foreground md:col-span-5 md:col-start-8'>
+            Mỗi thiết kế đi qua bốn bước, từ chọn lọc vỏ biển tới bật thử trước
+            khi đóng gói.
           </p>
-          <p className='text-base leading-relaxed text-muted-foreground'>
-            Muốn hỏi kích thước, độ sáng hay chọn vỏ trước khi đặt, hãy nhắn cho
-            cửa hàng.
-          </p>
-          <CtaLink href='/about' variant='outline' className='mt-4'>
-            Về cửa hàng
-          </CtaLink>
-          <ArrowLink href='/contact'>Liên hệ</ArrowLink>
         </div>
+        <CraftSteps steps={CRAFT_STEPS} />
       </section>
 
       <CommunityBanner />

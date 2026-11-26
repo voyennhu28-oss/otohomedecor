@@ -1,4 +1,7 @@
+import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { BrandLogo } from '@/components/brand-logo';
 
@@ -43,6 +46,19 @@ export function CommunityBanner() {
                 <br />
                 góp một hành trình lớn trở về biển”
               </blockquote>
+              <Link
+                href='/blog/dau-chan-rua'
+                className='group/csr mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:underline'
+              >
+                Tìm hiểu dự án
+                <HugeiconsIcon
+                  icon={ArrowRight02Icon}
+                  size={16}
+                  strokeWidth={1.75}
+                  aria-hidden
+                  className='transition-transform group-hover/csr:translate-x-1 motion-reduce:transition-none'
+                />
+              </Link>
             </div>
           </div>
 
@@ -60,10 +76,10 @@ export function CommunityBanner() {
             />
             <div className='flex-1'>
               <p className='text-sm font-semibold tracking-wide uppercase sm:text-base'>
-                Dự kiến trích 10.000đ / sản phẩm
+                Dự kiến trích 10.000đ / combo đủ điều kiện
               </p>
               <p className='mt-1 text-sm text-tide/80'>
-                Cùng O The o góp sức cho hành trình bảo tồn rùa biển.
+                Một món quà nhỏ, thêm một điều tốt đẹp.
               </p>
             </div>
             <span
