@@ -14,6 +14,7 @@ try {
 const prisma = new PrismaClient();
 const SALT_ROUNDS = 10;
 const isProduction = process.env.NODE_ENV === 'production';
+const adminOnly = process.argv.includes('--admin-only');
 
 const CATEGORY_TREE: Record<string, string[]> = {
   'Đèn trần': ['Đèn thả', 'Đèn chùm', 'Đèn ốp trần'],
@@ -74,7 +75,7 @@ async function seedUsers() {
     console.log('  → Lưu lại mật khẩu này, nó chỉ hiện một lần. Nên đổi sau khi đăng nhập.');
   }
 
-  if (isProduction) return;
+  if (isProduction || adminOnly) return;
 
   const customers = [
     { email: 'customer1@homedecor.local', fullName: 'Nguyễn Văn An' },
@@ -287,6 +288,10 @@ async function seedPromotions() {
 async function main() {
   console.log('Seeding...');
   await seedUsers();
+  if (adminOnly) {
+    console.log('Xong (chỉ tạo admin).');
+    return;
+  }
   if (process.argv.includes('--reset-catalog')) await resetCatalog();
   await seedCategories();
   await seedProducts(await seedCollections());

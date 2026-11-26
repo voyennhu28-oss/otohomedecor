@@ -7,6 +7,7 @@ export interface SendMailParams {
   subject: string;
   html: string;
   text: string;
+  replyTo?: string;
 }
 
 @Injectable()
@@ -40,7 +41,7 @@ export class MailUtilService implements OnModuleDestroy {
     }
   }
 
-  async send({ to, subject, html, text }: SendMailParams) {
+  async send({ to, subject, html, text, replyTo }: SendMailParams) {
     if (!this.transporter) {
       this.logger.warn(
         this.isProduction
@@ -55,6 +56,7 @@ export class MailUtilService implements OnModuleDestroy {
       subject,
       html,
       text,
+      replyTo,
     });
   }
 

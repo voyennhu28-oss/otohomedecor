@@ -21,6 +21,7 @@ import { CartsModule } from './carts/carts.module';
 import { CategoriesModule } from './categories/categories.module';
 import { CheckoutModule } from './checkout/checkout.module';
 import { CollectionsModule } from './collections/collections.module';
+import { ContactModule } from './contact/contact.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { OrdersModule } from './orders/orders.module';
 import { PaymentsModule } from './payments/payments.module';
@@ -55,6 +56,7 @@ import { UsersModule } from './users/users.module';
     PaymentsModule,
     ReviewsModule,
     DashboardModule,
+    ContactModule,
   ],
   controllers: [AppController],
   providers: [

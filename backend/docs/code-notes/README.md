@@ -14,6 +14,7 @@ Mỗi file `.md` gồm các mục `## <đường dẫn file>`. Mỗi dòng có d
 | [carts.md](carts.md), [checkout.md](checkout.md), [shipping-zones.md](shipping-zones.md), [promotions.md](promotions.md) | Mua hàng |
 | [orders.md](orders.md), [payments.md](payments.md) | Đơn hàng, thanh toán SePay |
 | [reviews.md](reviews.md), [dashboard.md](dashboard.md) | Đánh giá, báo cáo |
+| [contact.md](contact.md) | Form liên hệ (gửi email) |
 | [tests.md](tests.md) | Mock và test e2e trong `test/` |
 
 Khi sửa code: có quyết định đáng ghi lại thì cập nhật mục tương ứng ở đây, không viết comment vào code. Chỉ giữ directive có tác dụng (`eslint-disable...`, `@ts-...`).

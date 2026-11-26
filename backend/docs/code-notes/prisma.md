@@ -97,6 +97,7 @@
 - **slugify**: "Bàn trà" -> "ban-tra"
 - **upsertUser**: Tạo user nếu chưa có. Đã có thì chỉ bảo đảm role / status, KHÔNG đổi mật khẩu.
 - **seedUsers** (`if (isProduction) return;`): không tạo tài khoản mẫu trên production
+- **adminOnly**: `--admin-only` (`npm run db:seed:admin`): chỉ tạo admin từ SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD, không tạo customer mẫu và không seed catalog. Dùng khi nhập dữ liệu thật bằng tay.
 - **resetCatalog**: `--reset-catalog`: xóa cứng toàn bộ danh mục, bộ sưu tập, sản phẩm, variant và dữ liệu trỏ tới chúng
   (review, item trong giỏ, wishlist) để seed lại catalog từ đầu. Đơn hàng giữ nguyên vì là snapshot.
   Ảnh đã upload lên Cloudinary không bị xóa. Không chạy trên production.
@@ -109,3 +110,9 @@
 - **seedProducts › data › soldCount** (`soldCount: (index * 7) % 40,`): để sắp xếp "bán chạy" có dữ liệu
 - **SHIPPING_ZONES**: 5 vùng giao hàng (plan mục 13). Mỗi tỉnh thuộc đúng 1 vùng, kiểm tra trước khi ghi.
 - **seedShippingZones**: Vùng chưa có (theo tên) thì tạo, đã có thì giữ nguyên (admin có thể đã sửa phí).
+
+## `prisma/clear-data.ts`
+
+- **(đầu file)**: `npm run db:clear -- --yes`: xóa cứng toàn bộ dữ liệu (đơn hàng, giao dịch, review, giỏ, địa chỉ, sản phẩm, variant, danh mục, bộ sưu tập, mã giảm giá, vùng giao hàng, user) trong 1 transaction, chỉ giữ admin có email `SEED_ADMIN_EMAIL`.
+- **main**: Thiếu `--yes`, `NODE_ENV=production`, hoặc chưa có admin `SEED_ADMIN_EMAIL` (chưa chạy `db:seed:admin`) thì dừng, không xóa gì: tránh xóa nhầm và tránh tự khóa mình ngoài trang quản trị.
+- Không xóa ảnh trên Cloudinary. Sau khi xóa phải tạo lại vùng giao hàng, nếu không checkout báo không giao được.

@@ -90,6 +90,7 @@ const envSchema = z
     MAIL_USER: optionalString,
     MAIL_PASS: optionalString,
     MAIL_FROM: optionalString,
+    CONTACT_EMAIL: optionalWithWarning('CONTACT_EMAIL'),
 
     ORDER_UNPAID_TIMEOUT_MINUTES: positiveInt(30),
 
