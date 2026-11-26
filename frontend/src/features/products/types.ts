@@ -53,7 +53,10 @@ export type ProductCard = Pick<
   | 'soldCount'
   | 'isFeatured'
   | 'allowBackorder'
->;
+> & {
+  inStock: boolean;
+  compareAtPrice: number | null;
+};
 
 export type ProductSort =
   'newest' | 'price_asc' | 'price_desc' | 'best_selling' | 'rating';

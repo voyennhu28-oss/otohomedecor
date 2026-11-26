@@ -1,3 +1,9 @@
+import {
+  BubbleChatIcon,
+  PaintBrush01Icon,
+  Wallet01Icon,
+} from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Suspense } from 'react';
@@ -45,6 +51,24 @@ const SHELLS = [
   },
 ];
 
+const PROMISES = [
+  {
+    icon: PaintBrush01Icon,
+    title: 'Ghép tay từng chiếc',
+    note: 'Từ vỏ sò, vỏ ốc, xà cừ thật.',
+  },
+  {
+    icon: Wallet01Icon,
+    title: 'Thanh toán linh hoạt',
+    note: 'Khi nhận hàng hoặc chuyển khoản VietQR.',
+  },
+  {
+    icon: BubbleChatIcon,
+    title: 'Tư vấn trước khi đặt',
+    note: 'Hỏi kích thước, độ sáng, chọn vỏ.',
+  },
+];
+
 const rise = (delay: number) => ({ animationDelay: `${delay}ms` });
 
 export default function HomePage() {
@@ -60,10 +84,10 @@ export default function HomePage() {
             sizes='(min-width: 1024px) 60vw, 100vw'
             loading='eager'
             fetchPriority='high'
-            className='aspect-video w-full object-cover motion-safe:animate-settle'
+            className='aspect-4/3 w-full object-cover motion-safe:animate-settle sm:aspect-video'
           />
         </div>
-        <div className='flex flex-col items-start gap-6 px-6 py-14 md:px-12 lg:px-12 lg:py-16 xl:px-20'>
+        <div className='flex flex-col items-start gap-6 px-6 py-10 md:px-12 lg:px-12 lg:py-16 xl:px-20'>
           <p className='label-caps motion-safe:animate-rise' style={rise(100)}>
             Làm thủ công
           </p>
@@ -74,7 +98,7 @@ export default function HomePage() {
             Đèn trang trí làm từ vỏ sò
           </h1>
           <p
-            className='max-w-[48ch] text-base leading-relaxed text-muted-foreground motion-safe:animate-rise'
+            className='max-w-[48ch] text-base leading-relaxed text-muted-foreground motion-safe:animate-rise max-lg:order-last'
             style={rise(360)}
           >
             Mỗi chiếc đèn được ghép tay từ vỏ sò thật. Khi bật, ánh sáng đi qua
@@ -91,12 +115,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Marquee items={['OTHEo', 'nâng tầm không gian sống của bạn']} />
+      <ul
+        aria-label='Cam kết của cửa hàng'
+        className='container mx-auto grid gap-x-8 gap-y-5 border-t px-6 py-8 sm:grid-cols-3'
+      >
+        {PROMISES.map((promise) => (
+          <li key={promise.title} className='flex items-start gap-4'>
+            <span className='flex size-11 shrink-0 items-center justify-center rounded-sm bg-secondary'>
+              <HugeiconsIcon
+                icon={promise.icon}
+                size={20}
+                strokeWidth={1.5}
+                aria-hidden
+              />
+            </span>
+            <div className='flex flex-col gap-0.5'>
+              <p className='text-sm font-medium'>{promise.title}</p>
+              <p className='text-sm text-muted-foreground'>{promise.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <Marquee items={['O The o', 'nâng tầm không gian sống của bạn']} />
       <LampSwitch photos={getLampPhotos()} />
 
       <section
         aria-labelledby='noi-bat-title'
-        className='container mx-auto grid gap-12 px-6 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:items-center lg:gap-16'
+        className='container mx-auto grid gap-12 px-6 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.3fr)] lg:items-center lg:gap-16'
       >
         <div className='flex reveal flex-col items-start gap-6'>
           <SectionTitle
@@ -106,8 +152,7 @@ export default function HomePage() {
             stacked
           />
           <p className='max-w-[40ch] text-base leading-relaxed text-muted-foreground'>
-            Những mẫu đèn được chọn nhiều. Mỗi chiếc làm tay nên vân vỏ sẽ khác
-            ảnh một chút.
+            Những mẫu đèn được chọn nhiều, ghép tay từ vỏ sò thật.
           </p>
           <ArrowLink href='/products'>Xem tất cả sản phẩm</ArrowLink>
         </div>
@@ -127,7 +172,7 @@ export default function HomePage() {
 
       <section
         aria-labelledby='cach-lam-title'
-        className='container mx-auto px-6 py-20 md:py-28'
+        className='container mx-auto px-6 py-14 md:py-20'
       >
         <div className='grid gap-6 md:grid-cols-12 md:items-end'>
           <SectionTitle
@@ -168,7 +213,7 @@ export default function HomePage() {
 
       <section
         aria-labelledby='cau-chuyen-title'
-        className='container mx-auto grid gap-12 px-6 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-10'
+        className='container mx-auto grid gap-12 px-6 py-14 md:py-20 lg:grid-cols-12 lg:items-center lg:gap-10'
       >
         <ul className='grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-7'>
           {SHELLS.map((shell, index) => (
@@ -202,8 +247,7 @@ export default function HomePage() {
           />
           <p className='text-base leading-relaxed text-muted-foreground'>
             O The o làm đèn trang trí từ vỏ sò, cùng vài món nhỏ khác cho góc
-            nhà. Vỏ sò là vỏ tự nhiên nên vân và dáng mỗi chiếc mỗi khác: chiếc
-            bạn nhận sẽ gần giống ảnh, không giống hệt.
+            nhà. Vỏ sò là vỏ tự nhiên nên vân và dáng mỗi chiếc mỗi khác.
           </p>
           <p className='text-base leading-relaxed text-muted-foreground'>
             Muốn hỏi kích thước, độ sáng hay chọn vỏ trước khi đặt, hãy nhắn cho

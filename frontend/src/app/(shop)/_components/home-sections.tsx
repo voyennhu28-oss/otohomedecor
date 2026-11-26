@@ -59,7 +59,7 @@ export async function CollectionsSection() {
   return (
     <section
       aria-labelledby='bo-suu-tap-title'
-      className='container mx-auto px-6 py-20 md:py-28'
+      className='container mx-auto px-6 py-14 md:py-20'
     >
       <div className='mb-12 grid gap-6 md:mb-16 md:grid-cols-12 md:items-end'>
         <SectionTitle
@@ -84,7 +84,7 @@ export function CollectionsSkeleton() {
     <div
       role='status'
       aria-label='Đang tải bộ sưu tập'
-      className='container mx-auto grid gap-6 px-6 py-20 md:grid-cols-2 md:py-28 lg:grid-cols-12'
+      className='container mx-auto grid gap-6 px-6 py-14 md:grid-cols-2 md:py-20 lg:grid-cols-12'
     >
       <Skeleton className='aspect-4/3 rounded-lg md:col-span-2 lg:col-span-7' />
       <div className='grid gap-6 lg:col-span-5'>

@@ -1,5 +1,7 @@
 'use client';
 
+import { ToggleOffIcon, ToggleOnIcon } from '@hugeicons/core-free-icons';
+import { HugeiconsIcon } from '@hugeicons/react';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -25,7 +27,7 @@ export function LampSwitch({ photos }: { photos: LampPhotos }) {
         on ? 'bg-foreground text-background' : 'bg-background text-foreground',
       )}
     >
-      <div className='container mx-auto grid gap-10 px-6 py-20 md:grid-cols-12 md:items-center md:gap-6 md:py-32'>
+      <div className='container mx-auto grid gap-10 px-6 py-14 md:grid-cols-12 md:items-center md:gap-6 md:py-20'>
         <div className='flex flex-col gap-6 md:col-span-5'>
           <SectionTitle
             id='bat-den-title'
@@ -46,8 +48,14 @@ export function LampSwitch({ photos }: { photos: LampPhotos }) {
             size='lg'
             aria-pressed={on}
             onClick={() => setOn((value) => !value)}
-            className='mt-4 h-14 w-full max-w-sm justify-start rounded-sm border-current bg-transparent px-6 label-caps text-inherit hover:bg-current/10 hover:text-inherit md:h-16'
+            className='mt-4 h-14 w-fit gap-3 rounded-sm border-current bg-transparent px-6 label-caps text-inherit hover:bg-current/10 hover:text-inherit'
           >
+            <HugeiconsIcon
+              icon={on ? ToggleOnIcon : ToggleOffIcon}
+              size={24}
+              strokeWidth={1.5}
+              aria-hidden
+            />
             {on ? 'Tắt đèn' : 'Bật đèn'}
           </Button>
         </div>

@@ -157,7 +157,7 @@ function ProductStory({ product }: { product: ProductDetail }) {
           <p className='max-w-[62ch] text-base leading-relaxed whitespace-pre-line text-muted-foreground md:text-lg'>
             {product.description ??
               product.shortDescription ??
-              'Chiếc đèn được ghép tay từ vỏ tự nhiên. Vì vỏ mỗi lứa một khác, vân và sắc độ ở chiếc bạn nhận sẽ gần giống ảnh, không giống hệt.'}
+              'Chiếc đèn được ghép tay từ vỏ tự nhiên, từng lớp vỏ được chọn và xếp riêng cho dáng đèn.'}
           </p>
         </div>
         <div className='flex reveal flex-col gap-8 [--reveal-delay:8] lg:col-span-4 lg:col-start-9'>

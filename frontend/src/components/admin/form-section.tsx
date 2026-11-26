@@ -1,12 +1,14 @@
 import { cn } from '@/lib/utils';
 
 export function FormSection({
+  id,
   title,
   description,
   actions,
   children,
   className,
 }: {
+  id?: string;
   title: string;
   description?: React.ReactNode;
   actions?: React.ReactNode;
@@ -14,7 +16,10 @@ export function FormSection({
   className?: string;
 }) {
   return (
-    <section className={cn('rounded-sm border bg-card', className)}>
+    <section
+      id={id}
+      className={cn('scroll-mt-28 rounded-sm border bg-card', className)}
+    >
       <header className='flex items-start justify-between gap-4 border-b px-5 py-4'>
         <div className='min-w-0'>
           <h2 className='font-sans text-sm font-semibold'>{title}</h2>

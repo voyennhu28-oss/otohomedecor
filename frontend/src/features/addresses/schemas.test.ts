@@ -5,6 +5,7 @@ import {
   addressSchema,
   formatFullAddress,
   toAddressInput,
+  toAddressValues,
   toUpdateAddressInput,
 } from './schemas';
 
@@ -67,5 +68,27 @@ describe('address schemas', () => {
     expect(formatFullAddress(SAMPLE_ADDRESS)).toBe(
       '12 Lê Lợi, Phường Bến Thành, Hồ Chí Minh',
     );
+  });
+
+  it('form mới không chọn sẵn tỉnh và bắt chọn tỉnh', () => {
+    const empty = toAddressValues();
+    expect(empty.province).toBe('');
+    const result = addressSchema.safeParse({
+      ...empty,
+      fullName: 'An',
+      phone: '0912345678',
+      ward: 'Phường 1',
+      street: '12 Lê Lợi',
+    });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((issue) => issue.path[0])).toEqual([
+      'province',
+    ]);
+  });
+
+  it('địa chỉ cũ có tỉnh không còn trong danh sách thì để trống cho chọn lại', () => {
+    expect(
+      toAddressValues({ ...SAMPLE_ADDRESS, province: 'Tỉnh cũ' }).province,
+    ).toBe('');
   });
 });

@@ -8,13 +8,16 @@ import type {
 } from '@/features/addresses/types';
 import { fullNameField, PHONE_PATTERN } from '@/features/auth/schemas';
 
+const isProvince = (value: string) =>
+  (PROVINCES as readonly string[]).includes(value);
+
 export const addressSchema = z.object({
   fullName: fullNameField,
   phone: z
     .string()
     .trim()
     .regex(PHONE_PATTERN, 'Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84'),
-  province: z.enum(PROVINCES, { error: 'Chọn tỉnh / thành phố' }),
+  province: z.string().refine(isProvince, 'Chọn tỉnh / thành phố'),
   district: z.string().trim().max(100, 'Quận / huyện tối đa 100 ký tự'),
   ward: z
     .string()
@@ -45,7 +48,7 @@ export function toAddressValues(address?: Address | null): AddressValues {
     return {
       fullName: '',
       phone: '',
-      province: 'Hồ Chí Minh',
+      province: '',
       district: '',
       ward: '',
       street: '',
@@ -55,11 +58,7 @@ export function toAddressValues(address?: Address | null): AddressValues {
   return {
     fullName: address.fullName,
     phone: address.phone,
-    province: (PROVINCES.includes(
-      address.province as (typeof PROVINCES)[number],
-    )
-      ? address.province
-      : 'Hồ Chí Minh') as (typeof PROVINCES)[number],
+    province: isProvince(address.province) ? address.province : '',
     district: address.district ?? '',
     ward: address.ward,
     street: address.street,

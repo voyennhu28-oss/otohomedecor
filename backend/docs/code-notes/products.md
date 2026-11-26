@@ -164,14 +164,14 @@
 ## `src/app/products/products.service.ts`
 
 - **RESERVED_SLUGS**: Slug trùng đường dẫn tĩnh /products/featured, /products/filters → không được dùng.
-- **PRODUCT_CARD_SELECT**: Thông tin hiển thị trên thẻ sản phẩm ở trang danh sách.
+- **PRODUCT_CARD_SELECT** (chuyển sang `product-card.ts`): Thông tin hiển thị trên thẻ sản phẩm. Lấy kèm variant đang bán (giá, giá gạch, tồn kho) rồi `toProductCard` gộp thành `inStock` và `compareAtPrice` của variant rẻ nhất, bỏ mảng variants khỏi response. Không lưu thừa vào Product vì tồn kho đổi ở rất nhiều chỗ (checkout, hủy đơn, admin chỉnh kho); tính lúc đọc thì nhãn trên thẻ luôn khớp trang chi tiết.
 - **PUBLIC_VARIANT_SELECT**: Variant khách được thấy ở trang chi tiết.
 - **RecalculateOptions › tx**: Client của transaction đang chạy (mặc định: client gốc).
 - **assertCanBeActive**: Sản phẩm "active" (hiện cho khách) phải có ít nhất 1 variant đang bán.
 - **ProductsService › findPublicList**: GET /products: lọc + sắp xếp + phân trang (plan mục 8).
 - **ProductsService › findPublicList** (`if (!scope) return emptyPage();`): danh mục / bộ sưu tập không tồn tại hoặc đang ẩn
 - **ProductsService › findPublicList › [list, totalItems]** (`this.extended.count({ where }),`): PHẢI dùng cùng where với findMany
-- **ProductsService › findFeatured**: GET /products/featured
+- **ProductsService › findFeatured**: GET /products/featured. Thiếu sản phẩm gắn cờ nổi bật thì bù sản phẩm active mới nhất cho đủ `limit` (trang chủ không bao giờ trống khi shop có hàng).
 - **ProductsService › getFilterOptions**: GET /products/filters: các giá trị lọc đang có sản phẩm, để frontend dựng bộ lọc.
   Đọc field lọc của mọi sản phẩm đang bán rồi gộp lại (đủ nhanh với vài nghìn sản phẩm).
 - **ProductsService › getFilterOptions › rooms**: giữ thứ tự như trong hằng số

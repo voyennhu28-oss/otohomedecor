@@ -25,8 +25,8 @@ const POSTS: BlogPost[] = [
     publishedAt: '2026-11-20',
     readingMinutes: 3,
     cover: {
-      src: '/images/otheo_conrua.png',
-      alt: 'Rùa biển con bò về phía biển trên bãi cát lúc hoàng hôn, kèm dòng chữ Dấu chân rùa',
+      src: '/images/dau-chan-rua-bien.jpg',
+      alt: 'Rùa biển con bò về phía biển trên bãi cát lúc hoàng hôn, để lại dấu chân trên cát',
     },
     content: [
       {

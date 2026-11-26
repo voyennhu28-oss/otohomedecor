@@ -25,7 +25,7 @@ export function ShopNavList({ className, pathname }: NavListProps) {
             href={item.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'decoration-1 underline-offset-[6px] outline-none hover:underline focus-visible:underline',
+              'inline-flex min-h-11 items-center decoration-1 underline-offset-[6px] outline-none hover:underline focus-visible:underline',
               active && 'underline',
             )}
           >

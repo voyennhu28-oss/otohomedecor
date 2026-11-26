@@ -141,22 +141,37 @@ export function CartSheet() {
                 </Link>
               </div>
             ) : (
-              <ul className='-my-4 divide-y'>
-                {cart.items.map((line) => (
-                  <CartLineRow
-                    key={line.variantID}
-                    line={line}
-                    busy={
-                      busyVariantID === line.variantID || clearCart.isPending
-                    }
-                    onNavigate={closeCart}
-                    onChangeQuantity={(quantity) =>
-                      updateItem.mutate({ variantID: line.variantID, quantity })
-                    }
-                    onRemove={() => removeItem.mutate(line.variantID)}
-                  />
-                ))}
-              </ul>
+              <>
+                <div className='-mt-1 mb-3 flex justify-end'>
+                  <button
+                    type='button'
+                    disabled={clearCart.isPending}
+                    onClick={() => setConfirmClear(true)}
+                    className='rounded-sm py-2 text-xs text-muted-foreground underline-offset-4 outline-none hover:text-destructive hover:underline focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50'
+                  >
+                    Xóa toàn bộ giỏ hàng
+                  </button>
+                </div>
+                <ul className='-my-4 divide-y'>
+                  {cart.items.map((line) => (
+                    <CartLineRow
+                      key={line.variantID}
+                      line={line}
+                      busy={
+                        busyVariantID === line.variantID || clearCart.isPending
+                      }
+                      onNavigate={closeCart}
+                      onChangeQuantity={(quantity) =>
+                        updateItem.mutate({
+                          variantID: line.variantID,
+                          quantity,
+                        })
+                      }
+                      onRemove={() => removeItem.mutate(line.variantID)}
+                    />
+                  ))}
+                </ul>
+              </>
             )}
           </div>
 
@@ -169,11 +184,19 @@ export function CartSheet() {
                 </p>
               )}
 
-              <div className='flex items-baseline justify-between'>
-                <span className='text-sm text-muted-foreground'>Tạm tính</span>
-                <span className='font-heading text-2xl font-semibold tabular-nums'>
-                  {formatVND(cart.subtotal)}
-                </span>
+              <div className='flex flex-col gap-1'>
+                <div className='flex items-baseline justify-between'>
+                  <span className='text-sm text-muted-foreground'>
+                    Tạm tính
+                  </span>
+                  <span className='text-xl font-medium tabular-nums'>
+                    {formatVND(cart.subtotal)}
+                  </span>
+                </div>
+                <p className='text-xs text-muted-foreground'>
+                  Phí giao hàng và thời gian giao dự kiến hiện ở bước thanh
+                  toán.
+                </p>
               </div>
 
               <div className='flex flex-col gap-2'>
@@ -198,16 +221,6 @@ export function CartSheet() {
                     Thanh toán
                   </Button>
                 )}
-                <Button
-                  type='button'
-                  variant='ghost'
-                  size='sm'
-                  disabled={clearCart.isPending}
-                  onClick={() => setConfirmClear(true)}
-                  className='rounded-sm text-xs text-muted-foreground hover:text-destructive'
-                >
-                  Xóa toàn bộ giỏ hàng
-                </Button>
               </div>
             </SheetFooter>
           )}

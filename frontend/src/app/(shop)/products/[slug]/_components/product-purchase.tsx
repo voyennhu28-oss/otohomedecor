@@ -1,12 +1,14 @@
 'use client';
 
 import {
+  DeliveryTruck01Icon,
   MinusSignIcon,
   PlusSignIcon,
   ShoppingBag02Icon,
+  Wallet01Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useAddToCart } from '@/features/cart/hooks/use-add-to-cart';
 import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
@@ -67,6 +69,18 @@ export function ProductPurchase({
   const [variant, setVariant] = useState(model.initial);
   const [quantity, setQuantity] = useState(1);
   const { add, isPending } = useAddToCart();
+  const buyRowRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+
+  useEffect(() => {
+    const row = buyRowRef.current;
+    if (!row) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setShowBar(!entry.isIntersecting),
+    );
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [variant]);
 
   const selection = variant ? model.selectionOf(variant) : {};
   const images = useMemo(
@@ -91,6 +105,15 @@ export function ProductPurchase({
   const limit = maxQuantity(variant, product.allowBackorder);
   const note = stockNote(variant, product.allowBackorder, product.leadTimeDays);
   const discount = discountPercent(variant.price, variant.compareAtPrice);
+  const addDisabled = limit === 0 || isPending;
+  const addLabel =
+    limit === 0 ? 'Tạm hết hàng' : isPending ? 'Đang thêm…' : 'Thêm vào giỏ';
+  const addToCart = () =>
+    add({
+      variantID: variant.id,
+      quantity,
+      label: `${product.name} · ${variant.name}`,
+    });
   const choose = (next: PublicVariant | undefined) => {
     if (!next) return;
     setVariant(next);
@@ -114,7 +137,7 @@ export function ProductPurchase({
         {header}
 
         <div className='flex flex-wrap items-baseline gap-x-4 gap-y-2 border-y py-6'>
-          <p className='font-heading text-4xl font-semibold tabular-nums'>
+          <p className='text-3xl font-medium tabular-nums'>
             {formatVND(variant.price)}
           </p>
           {discount !== null && variant.compareAtPrice && (
@@ -183,7 +206,10 @@ export function ProductPurchase({
           {note.text}
         </p>
 
-        <div className='flex flex-col gap-3 sm:flex-row'>
+        <div
+          ref={buyRowRef}
+          className='grid grid-cols-[minmax(0,1fr)_auto] gap-3 sm:flex sm:flex-row'
+        >
           <div className='flex h-14 items-center rounded-sm border sm:w-36'>
             <StepButton
               label='Giảm số lượng'
@@ -220,25 +246,14 @@ export function ProductPurchase({
               <HugeiconsIcon icon={PlusSignIcon} size={16} strokeWidth={1.75} />
             </StepButton>
           </div>
+          <WishlistButton productID={product.id} className='sm:order-last' />
           <button
             type='button'
-            disabled={limit === 0 || isPending}
-            onClick={() =>
-              add({
-                variantID: variant.id,
-                quantity,
-                label: `${product.name} · ${variant.name}`,
-              })
-            }
-            className='group/add flex h-14 flex-1 items-center justify-between gap-4 rounded-sm bg-foreground px-6 text-background transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40'
+            disabled={addDisabled}
+            onClick={addToCart}
+            className='group/add col-span-2 flex h-14 min-w-0 items-center justify-between gap-4 rounded-sm bg-foreground px-6 text-background transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-1'
           >
-            <span className='label-caps'>
-              {limit === 0
-                ? 'Tạm hết hàng'
-                : isPending
-                  ? 'Đang thêm…'
-                  : 'Thêm vào giỏ'}
-            </span>
+            <span className='label-caps'>{addLabel}</span>
             <HugeiconsIcon
               icon={ShoppingBag02Icon}
               size={20}
@@ -246,8 +261,32 @@ export function ProductPurchase({
               className='transition-transform duration-500 ease-soft group-hover/add:-translate-y-0.5 motion-reduce:transition-none'
             />
           </button>
-          <WishlistButton productID={product.id} />
         </div>
+
+        <ul className='-mt-2 flex flex-col gap-2.5 text-sm text-muted-foreground'>
+          <li className='flex items-start gap-2.5'>
+            <HugeiconsIcon
+              icon={DeliveryTruck01Icon}
+              size={18}
+              strokeWidth={1.5}
+              aria-hidden
+              className='mt-px shrink-0'
+            />
+            Phí giao hàng và thời gian giao hiện ở bước thanh toán, theo địa chỉ
+            của bạn.
+          </li>
+          <li className='flex items-start gap-2.5'>
+            <HugeiconsIcon
+              icon={Wallet01Icon}
+              size={18}
+              strokeWidth={1.5}
+              aria-hidden
+              className='mt-px shrink-0'
+            />
+            Thanh toán khi nhận hàng (COD) hoặc chuyển khoản VietQR, xác nhận tự
+            động.
+          </li>
+        </ul>
 
         <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t pt-6 text-sm'>
           {variant.dimensions && (
@@ -272,10 +311,43 @@ export function ProductPurchase({
                 : 'Cần lắp đặt'
               : 'Không cần lắp đặt'}
           </Fact>
-          <Fact term='Mã'>
-            <span className='tabular-nums'>{variant.sku}</span>
-          </Fact>
         </dl>
+        <p className='text-xs text-muted-foreground tabular-nums'>
+          Mã sản phẩm: {variant.sku}
+        </p>
+      </div>
+
+      <div
+        aria-hidden={!showBar}
+        inert={!showBar}
+        className={cn(
+          'fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 backdrop-blur transition-transform duration-300 motion-reduce:transition-none lg:hidden',
+          showBar ? 'translate-y-0' : 'translate-y-full',
+        )}
+      >
+        <div className='mx-auto flex max-w-xl items-center gap-4'>
+          <div className='min-w-0 flex-1'>
+            <p className='truncate text-xs text-muted-foreground'>
+              {product.name}
+            </p>
+            <p className='font-medium tabular-nums'>
+              {formatVND(variant.price)}
+            </p>
+          </div>
+          <button
+            type='button'
+            disabled={addDisabled}
+            onClick={addToCart}
+            className='flex h-12 shrink-0 items-center gap-3 rounded-sm bg-foreground px-5 text-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40'
+          >
+            <span className='label-caps'>{addLabel}</span>
+            <HugeiconsIcon
+              icon={ShoppingBag02Icon}
+              size={18}
+              strokeWidth={1.5}
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

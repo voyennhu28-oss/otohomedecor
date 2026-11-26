@@ -28,11 +28,8 @@ export function useAddToCart() {
   const mutation = useMutation({
     mutationFn: ({ variantID, quantity }: AddToCartInput) =>
       cartService.addItem({ variantID, quantity }),
-    onSuccess: (cart, { label, quantity = 1 }) => {
+    onSuccess: (cart) => {
       queryClient.setQueryData(CART_QUERY_KEY, cart);
-      toast.success('Đã thêm vào giỏ', {
-        description: `${label} × ${quantity}`,
-      });
       useCartUI.getState().openCart();
     },
     onError: (error) => {

@@ -10,12 +10,12 @@ export function Marquee({ items }: MarqueeProps) {
     >
       {items.map((item) => (
         <li key={item} className='flex items-center'>
-          <span className='px-8 font-heading text-6xl font-medium whitespace-nowrap italic md:text-8xl'>
+          <span className='px-8 font-heading text-4xl whitespace-nowrap italic md:text-5xl'>
             {item}
           </span>
           <span
             aria-hidden
-            className='size-4 rounded-full border-2 border-current md:size-5'
+            className='size-3 rounded-full border-2 border-current'
           />
         </li>
       ))}
@@ -23,7 +23,7 @@ export function Marquee({ items }: MarqueeProps) {
   );
 
   return (
-    <div className='overflow-hidden border-y py-6 md:py-8'>
+    <div className='overflow-hidden border-y py-4 md:py-5'>
       <div className='flex w-max animate-marquee motion-reduce:animate-none'>
         {row(false)}
         {row(true)}

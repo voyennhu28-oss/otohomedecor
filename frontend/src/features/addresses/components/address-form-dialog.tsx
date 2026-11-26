@@ -72,7 +72,7 @@ export function AddressFormDialog({
   }, [open, editing, form]);
 
   const selectedProvince =
-    useWatch({ control: form.control, name: 'province' }) ?? 'Hồ Chí Minh';
+    useWatch({ control: form.control, name: 'province' }) ?? '';
   const isDefault = useWatch({ control: form.control, name: 'isDefault' });
   const provinceMeta = provinces?.find((p) => p.name === selectedProvince);
   const provinceList =
@@ -134,7 +134,7 @@ export function AddressFormDialog({
                 </FieldLabel>
                 <Input
                   id='addr-fullName'
-                  placeholder='Nguyễn Văn An'
+                  placeholder='VD: Nguyễn Văn An'
                   aria-invalid={!!errors.fullName}
                   {...form.register('fullName')}
                 />
@@ -149,7 +149,7 @@ export function AddressFormDialog({
                   id='addr-phone'
                   type='tel'
                   inputMode='tel'
-                  placeholder='0912345678'
+                  placeholder='VD: 0912345678'
                   aria-invalid={!!errors.phone}
                   {...form.register('phone')}
                 />
@@ -166,14 +166,15 @@ export function AddressFormDialog({
                 aria-invalid={!!errors.province}
                 value={selectedProvince}
                 onChange={(e) =>
-                  form.setValue(
-                    'province',
-                    e.target.value as (typeof PROVINCES)[number],
-                    { shouldValidate: true },
-                  )
+                  form.setValue('province', e.target.value, {
+                    shouldValidate: true,
+                  })
                 }
                 className='[&_select]:w-full [&_select]:rounded-sm'
               >
+                <NativeSelectOption value='' disabled>
+                  Chọn tỉnh / thành phố
+                </NativeSelectOption>
                 {provinceList.map((p) => (
                   <NativeSelectOption key={p.name} value={p.name}>
                     {p.supported ? p.name : `${p.name} (chưa hỗ trợ giao hàng)`}
@@ -188,31 +189,18 @@ export function AddressFormDialog({
               <FieldError errors={[errors.province]} />
             </Field>
 
-            <div className='grid gap-4 sm:grid-cols-2'>
-              <Field data-invalid={!!errors.district}>
-                <FieldLabel htmlFor='addr-district'>Quận / Huyện</FieldLabel>
-                <Input
-                  id='addr-district'
-                  placeholder='Quận 1'
-                  aria-invalid={!!errors.district}
-                  {...form.register('district')}
-                />
-                <FieldError errors={[errors.district]} />
-              </Field>
-
-              <Field data-invalid={!!errors.ward}>
-                <FieldLabel htmlFor='addr-ward' required>
-                  Phường / Xã
-                </FieldLabel>
-                <Input
-                  id='addr-ward'
-                  placeholder='Phường Bến Thành'
-                  aria-invalid={!!errors.ward}
-                  {...form.register('ward')}
-                />
-                <FieldError errors={[errors.ward]} />
-              </Field>
-            </div>
+            <Field data-invalid={!!errors.ward}>
+              <FieldLabel htmlFor='addr-ward' required>
+                Phường / Xã
+              </FieldLabel>
+              <Input
+                id='addr-ward'
+                placeholder='VD: Phường Bến Thành'
+                aria-invalid={!!errors.ward}
+                {...form.register('ward')}
+              />
+              <FieldError errors={[errors.ward]} />
+            </Field>
 
             <Field data-invalid={!!errors.street}>
               <FieldLabel htmlFor='addr-street' required>
@@ -220,7 +208,7 @@ export function AddressFormDialog({
               </FieldLabel>
               <Input
                 id='addr-street'
-                placeholder='12 Lê Lợi'
+                placeholder='VD: 12 Lê Lợi'
                 aria-invalid={!!errors.street}
                 {...form.register('street')}
               />

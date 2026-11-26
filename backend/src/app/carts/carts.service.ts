@@ -177,6 +177,7 @@ const toCartLine = (item: CartItem, variant: SaleVariant | undefined) => {
       name: product.name,
       slug: product.slug,
       imageUrl: pickImageUrl(variant),
+      requiresAssembly: product.requiresAssembly,
     },
     variant: {
       name: variant.name,

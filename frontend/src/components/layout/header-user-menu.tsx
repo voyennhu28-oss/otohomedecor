@@ -18,10 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-  getGivenName,
-  UserAvatar,
-} from '@/features/auth/components/user-avatar';
+import { UserAvatar } from '@/features/auth/components/user-avatar';
 import { useLogout } from '@/features/auth/hooks/use-logout';
 import { useMe } from '@/features/auth/hooks/use-me';
 import { cn } from '@/lib/utils';
@@ -56,13 +53,14 @@ export function HeaderUserMenu({ className }: { className?: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        aria-label={`Tài khoản: ${user.fullName}`}
         className={cn(
           'group/account flex items-center gap-2.5 rounded-sm py-1 pr-1 pl-1 text-[15px] outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-muted',
           className,
         )}
       >
         <UserAvatar user={user} />
-        <span className='max-w-32 truncate'>{getGivenName(user.fullName)}</span>
+        <span className='max-w-36 truncate'>{user.fullName}</span>
         <HugeiconsIcon
           icon={ArrowDown01Icon}
           size={16}

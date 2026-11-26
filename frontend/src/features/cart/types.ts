@@ -17,6 +17,7 @@ export type CartLine = {
     name: string;
     slug: string;
     imageUrl: string | null;
+    requiresAssembly: boolean;
   } | null;
   variant: {
     name: string;

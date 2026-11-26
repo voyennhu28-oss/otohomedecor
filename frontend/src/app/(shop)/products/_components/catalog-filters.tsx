@@ -175,7 +175,7 @@ export function CatalogFilters({
         </FilterSection>
       )}
 
-      {options && options.price.max > 0 && (
+      {options && options.price.max > options.price.min && (
         <FilterSection title='Khoảng giá'>
           <PriceFilter
             min={query.minPrice}
@@ -187,9 +187,10 @@ export function CatalogFilters({
       )}
 
       <FilterSection title='Tình trạng'>
-        <label className='flex cursor-pointer items-center justify-between gap-4 text-sm'>
-          Còn hàng hoặc nhận làm theo đơn
+        <label className='flex cursor-pointer items-center justify-between gap-4 pr-1 text-sm'>
+          <span className='min-w-0'>Còn hàng hoặc nhận làm theo đơn</span>
           <Switch
+            className='shrink-0'
             checked={query.inStock ?? false}
             onCheckedChange={(next) => apply({ inStock: next || undefined })}
           />

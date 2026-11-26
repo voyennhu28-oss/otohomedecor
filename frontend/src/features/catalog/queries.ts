@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 import { connection } from 'next/server';
 
+import type { PublicCollection } from '@/features/collections/types';
 import type { ProductDetail } from '@/features/products/types';
 import { REVIEW_PAGE_SIZE } from '@/features/reviews/constants';
 import { ApiError } from '@/lib/api-client';
@@ -31,11 +32,22 @@ async function fetchFeaturedProducts(limit: number) {
   }
 }
 
+async function withProducts(collections: PublicCollection[]) {
+  const counts = await Promise.all(
+    collections.map((collection) =>
+      catalogService
+        .products({ collection: collection.slug, page: 1, itemPerPage: 1 })
+        .then((page) => page.totalItems),
+    ),
+  );
+  return collections.filter((_, index) => counts[index] > 0);
+}
+
 async function fetchShowcaseCollections(limit: number) {
   'use cache';
-  cacheTag(CATALOG_TAGS.collections);
+  cacheTag(CATALOG_TAGS.collections, CATALOG_TAGS.products);
   try {
-    const collections = await catalogService.collections();
+    const collections = await withProducts(await catalogService.collections());
     cacheLife('minutes');
     return pickShowcase(collections, limit);
   } catch {
@@ -111,6 +123,19 @@ export async function getVisibleCollections() {
   } catch {
     cacheLife('seconds');
     return [];
+  }
+}
+
+export async function getStockedCollectionSlugs() {
+  'use cache';
+  cacheTag(CATALOG_TAGS.collections, CATALOG_TAGS.products);
+  try {
+    const collections = await withProducts(await catalogService.collections());
+    cacheLife('minutes');
+    return collections.map((collection) => collection.slug);
+  } catch {
+    cacheLife('seconds');
+    return null;
   }
 }
 

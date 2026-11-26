@@ -19,26 +19,11 @@ import {
   ProductListQueryDto,
 } from './dto/product-query.dto';
 import { buildPublicProductWhere, PRODUCT_ORDER_BY } from './product-filter';
+import { PRODUCT_CARD_SELECT, toProductCard } from './product-card';
 import { computeProductSummary } from './product-summary';
 import { assertSkusAvailable } from './variant-sku';
 
 const RESERVED_SLUGS = ['featured', 'filters'];
-
-const PRODUCT_CARD_SELECT = {
-  id: true,
-  name: true,
-  slug: true,
-  shortDescription: true,
-  images: true,
-  minPrice: true,
-  maxPrice: true,
-  colors: true,
-  ratingAvg: true,
-  ratingCount: true,
-  soldCount: true,
-  isFeatured: true,
-  allowBackorder: true,
-} satisfies Prisma.ProductSelect;
 
 const PUBLIC_VARIANT_SELECT = {
   id: true,
@@ -106,19 +91,32 @@ export class ProductsService extends PrismaBaseService<'product'> {
       this.extended.count({ where }),
     ]);
     return {
-      list,
+      list: list.map(toProductCard),
       totalItems,
       totalPages: Math.ceil(totalItems / itemPerPage),
     };
   }
 
-  findFeatured(limit: number) {
-    return this.extended.findMany({
+  async findFeatured(limit: number) {
+    const featured = await this.extended.findMany({
       where: { status: ProductStatus.active, isFeatured: true },
       orderBy: [{ soldCount: 'desc' }, { createdAt: 'desc' }],
       select: PRODUCT_CARD_SELECT,
       take: limit,
     });
+    const fill =
+      featured.length < limit
+        ? await this.extended.findMany({
+            where: {
+              status: ProductStatus.active,
+              id: { notIn: featured.map((product) => product.id) },
+            },
+            orderBy: { createdAt: 'desc' },
+            select: PRODUCT_CARD_SELECT,
+            take: limit - featured.length,
+          })
+        : [];
+    return [...featured, ...fill].map(toProductCard);
   }
 
   async getFilterOptions(categorySlug?: string, collectionSlug?: string) {
@@ -206,7 +204,7 @@ export class ProductsService extends PrismaBaseService<'product'> {
       sameCategoryOrStyle.push({ styles: { hasSome: product.styles } });
     }
 
-    return this.extended.findMany({
+    const related = await this.extended.findMany({
       where: {
         AND: [
           { status: ProductStatus.active },
@@ -218,6 +216,7 @@ export class ProductsService extends PrismaBaseService<'product'> {
       select: PRODUCT_CARD_SELECT,
       take: limit,
     });
+    return related.map(toProductCard);
   }
 
   async findAdminList(query: AdminProductListQueryDto) {
@@ -425,11 +424,12 @@ export class ProductsService extends PrismaBaseService<'product'> {
     if (!product) throw new NotFoundException('Không tìm thấy sản phẩm');
   }
 
-  findCardsByIDs(ids: string[]) {
-    return this.extended.findMany({
+  async findCardsByIDs(ids: string[]) {
+    const products = await this.extended.findMany({
       where: { id: { in: ids }, status: ProductStatus.active },
       select: PRODUCT_CARD_SELECT,
     });
+    return products.map(toProductCard);
   }
 
   async recalculateSummary(

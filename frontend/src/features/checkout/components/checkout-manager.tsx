@@ -64,11 +64,15 @@ export function CheckoutManager() {
     addresses?.find((a) => a.id === selectedAddressID)?.id ??
     addresses?.[0]?.id ??
     '';
+  const assemblyAvailable = Boolean(
+    cart?.items.some((line) => line.product?.requiresAssembly),
+  );
+  const assembly = withAssembly && assemblyAvailable;
 
   const previewInput = effectiveAddressID
     ? {
         addressID: effectiveAddressID,
-        withAssembly,
+        withAssembly: assembly,
         ...(appliedCode ? { promotionCode: appliedCode } : {}),
       }
     : null;
@@ -166,7 +170,7 @@ export function CheckoutManager() {
     try {
       const nextInput = {
         addressID: effectiveAddressID,
-        withAssembly,
+        withAssembly: assembly,
         promotionCode: code,
       };
       const result = await checkoutService.preview(nextInput);
@@ -187,15 +191,29 @@ export function CheckoutManager() {
     setPromoError(null);
   };
 
+  const focusAddressSection = () => {
+    const section = document.getElementById('checkout-address');
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    section?.querySelector<HTMLElement>('input, button')?.focus({
+      preventScroll: true,
+    });
+  };
+
   const handlePlaceOrder = () => {
     if (!effectiveAddressID) {
-      toast.error('Vui lòng thêm địa chỉ nhận hàng');
+      if (addresses && addresses.length > 0) focusAddressSection();
+      else setAddressDialogOpen(true);
       return;
     }
+    if (previewError) {
+      focusAddressSection();
+      return;
+    }
+    if (!preview) return;
     placeOrder.mutate(
       {
         addressID: effectiveAddressID,
-        withAssembly,
+        withAssembly: assembly,
         promotionCode: appliedCode || undefined,
         paymentMethod,
         note: note.trim() || undefined,
@@ -214,6 +232,22 @@ export function CheckoutManager() {
     Boolean(preview) &&
     !previewError &&
     !placeOrder.isPending;
+  const blockReason = !effectiveAddressID
+    ? 'Thêm địa chỉ nhận hàng để đặt hàng.'
+    : previewError
+      ? 'Địa chỉ đang chọn chưa đặt được. Chọn địa chỉ khác hoặc nhắn cho cửa hàng.'
+      : !preview
+        ? 'Đang tính phí vận chuyển…'
+        : null;
+  const totalText = preview
+    ? formatVND(preview.total)
+    : formatVND(cart.subtotal);
+  const totalLabel = preview
+    ? 'Tổng thanh toán'
+    : 'Tạm tính (chưa gồm phí ship)';
+  const orderButtonLabel = placeOrder.isPending ? 'Đang đặt hàng…' : 'Đặt hàng';
+  const orderButtonBusy =
+    placeOrder.isPending || Boolean(effectiveAddressID && previewPending);
 
   return (
     <>
@@ -228,6 +262,7 @@ export function CheckoutManager() {
       <div className='grid items-start gap-8 lg:grid-cols-12'>
         <div className='flex min-w-0 flex-col gap-6 lg:col-span-7'>
           <FormSection
+            id='checkout-address'
             title='Địa chỉ nhận hàng'
             description='Phí vận chuyển được tính theo tỉnh / thành phố nhận hàng.'
             actions={
@@ -259,9 +294,8 @@ export function CheckoutManager() {
                 </p>
                 <Button
                   type='button'
-                  size='sm'
                   onClick={() => setAddressDialogOpen(true)}
-                  className='rounded-sm'
+                  className='h-11 rounded-sm px-5 label-caps'
                 >
                   Thêm địa chỉ mới
                 </Button>
@@ -314,23 +348,31 @@ export function CheckoutManager() {
           </FormSection>
 
           <FormSection
-            title='Lắp đặt & Khuyến mãi'
-            description='Tùy chọn dịch vụ lắp đặt tại nhà và áp dụng mã giảm giá.'
+            title={assemblyAvailable ? 'Lắp đặt & Khuyến mãi' : 'Mã giảm giá'}
+            description={
+              assemblyAvailable
+                ? 'Tùy chọn dịch vụ lắp đặt tại nhà và áp dụng mã giảm giá.'
+                : undefined
+            }
           >
-            <label className='flex cursor-pointer items-start gap-3 rounded-sm border p-4 text-sm'>
-              <Checkbox
-                checked={withAssembly}
-                onCheckedChange={(checked) => setWithAssembly(Boolean(checked))}
-                className='mt-0.5'
-              />
-              <div>
-                <div className='font-medium'>Yêu cầu dịch vụ lắp đặt</div>
-                <p className='mt-0.5 text-xs text-muted-foreground'>
-                  Áp dụng cho sản phẩm có hỗ trợ lắp đặt; phí cụ thể hiển thị ở
-                  bảng tóm tắt.
-                </p>
-              </div>
-            </label>
+            {assemblyAvailable && (
+              <label className='flex cursor-pointer items-start gap-3 rounded-sm border p-4 text-sm'>
+                <Checkbox
+                  checked={withAssembly}
+                  onCheckedChange={(checked) =>
+                    setWithAssembly(Boolean(checked))
+                  }
+                  className='mt-0.5'
+                />
+                <div>
+                  <div className='font-medium'>Yêu cầu dịch vụ lắp đặt</div>
+                  <p className='mt-0.5 text-xs text-muted-foreground'>
+                    Áp dụng cho sản phẩm có hỗ trợ lắp đặt; phí cụ thể hiển thị
+                    ở bảng tóm tắt.
+                  </p>
+                </div>
+              </label>
+            )}
 
             <div className='flex flex-col gap-2'>
               <label
@@ -348,13 +390,13 @@ export function CheckoutManager() {
                 <Input
                   id='promo-code'
                   value={promoInput}
-                  placeholder='Nhập mã khuyến mãi (vd: WELCOME10)'
+                  placeholder='Nhập mã khuyến mãi'
                   disabled={applyingPromo || Boolean(appliedCode)}
                   onChange={(e) => {
                     setPromoInput(e.target.value.toUpperCase());
                     setPromoError(null);
                   }}
-                  className='h-11 font-mono uppercase'
+                  className='h-11 uppercase'
                 />
                 {appliedCode ? (
                   <Button
@@ -383,9 +425,7 @@ export function CheckoutManager() {
               {preview?.promotion && (
                 <p className='text-xs text-foreground'>
                   Đang áp dụng{' '}
-                  <span className='font-mono font-semibold'>
-                    {preview.promotion.code}
-                  </span>{' '}
+                  <span className='font-medium'>{preview.promotion.code}</span>{' '}
                   — {preview.promotion.name}
                 </p>
               )}
@@ -435,8 +475,11 @@ export function CheckoutManager() {
                   className='mt-1 accent-foreground'
                 />
                 <div>
-                  <div className='font-medium'>
+                  <div className='flex flex-wrap items-center gap-2 font-medium'>
                     Chuyển khoản ngân hàng (VietQR / SePay)
+                    <Badge variant='secondary' className='rounded-sm'>
+                      Xác nhận tự động
+                    </Badge>
                   </div>
                   <p className='mt-0.5 text-xs text-muted-foreground'>
                     Quét mã QR ngay sau khi đặt; hệ thống tự động xác nhận đơn
@@ -456,7 +499,7 @@ export function CheckoutManager() {
                 maxLength={500}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder='Ví dụ: Giao giờ hành chính, gọi trước khi giao…'
+                placeholder='VD: Giao giờ hành chính, gọi trước khi giao…'
                 className='rounded-sm'
               />
             </div>
@@ -498,16 +541,32 @@ export function CheckoutManager() {
               ))}
             </ul>
 
-            {effectiveAddressID && previewPending && (
-              <div className='flex flex-col gap-2 border-t pt-4' role='status'>
-                <Skeleton className='h-4 w-full' />
-                <Skeleton className='h-4 w-2/3' />
-                <Skeleton className='h-6 w-1/2' />
-              </div>
-            )}
-
             {effectiveAddressID && previewError && (
               <FormAlert>{previewErrorObj.message}</FormAlert>
+            )}
+
+            {!preview && (
+              <dl className='flex flex-col gap-2 border-t pt-4 text-sm'>
+                <SummaryLine
+                  label='Tạm tính'
+                  value={formatVND(cart.subtotal)}
+                />
+                <SummaryLine
+                  label='Phí vận chuyển'
+                  value={
+                    effectiveAddressID && previewPending
+                      ? 'Đang tính…'
+                      : 'Tính sau khi chọn địa chỉ'
+                  }
+                  muted
+                />
+                <div className='mt-1 flex items-baseline justify-between border-t pt-3'>
+                  <dt className='font-medium'>{totalLabel}</dt>
+                  <dd className='text-xl font-medium tabular-nums'>
+                    {totalText}
+                  </dd>
+                </div>
+              </dl>
             )}
 
             {preview && (
@@ -562,7 +621,7 @@ export function CheckoutManager() {
                   )}
                   <div className='mt-1 flex items-baseline justify-between border-t pt-3'>
                     <dt className='font-medium'>Tổng thanh toán</dt>
-                    <dd className='font-heading text-2xl font-semibold tabular-nums'>
+                    <dd className='text-xl font-medium tabular-nums'>
                       {formatVND(preview.total)}
                     </dd>
                   </div>
@@ -570,17 +629,58 @@ export function CheckoutManager() {
               </div>
             )}
 
-            <Button
-              type='button'
-              size='lg'
-              disabled={!canSubmit}
-              onClick={handlePlaceOrder}
-              className='h-13 w-full rounded-sm label-caps'
-            >
-              {placeOrder.isPending ? 'Đang đặt hàng…' : 'Đặt hàng'}
-            </Button>
+            <div className='flex flex-col gap-2'>
+              <Button
+                type='button'
+                size='lg'
+                disabled={orderButtonBusy}
+                aria-disabled={!canSubmit}
+                aria-describedby={
+                  blockReason ? 'order-block-reason' : undefined
+                }
+                onClick={handlePlaceOrder}
+                className={cn(
+                  'h-13 w-full rounded-sm label-caps',
+                  !canSubmit && !orderButtonBusy && 'opacity-60',
+                )}
+              >
+                {orderButtonLabel}
+              </Button>
+              {blockReason && (
+                <p
+                  id='order-block-reason'
+                  className='text-center text-xs text-muted-foreground'
+                >
+                  {blockReason}
+                </p>
+              )}
+            </div>
           </FormSection>
         </aside>
+      </div>
+
+      <div className='h-20 lg:hidden' aria-hidden />
+      <div className='fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 backdrop-blur lg:hidden'>
+        <div className='mx-auto flex max-w-xl items-center gap-4'>
+          <div className='min-w-0 flex-1'>
+            <p className='truncate text-xs text-muted-foreground'>
+              {totalLabel}
+            </p>
+            <p className='font-medium tabular-nums'>{totalText}</p>
+          </div>
+          <Button
+            type='button'
+            disabled={orderButtonBusy}
+            aria-disabled={!canSubmit}
+            onClick={handlePlaceOrder}
+            className={cn(
+              'h-12 shrink-0 rounded-sm px-6 label-caps',
+              !canSubmit && !orderButtonBusy && 'opacity-60',
+            )}
+          >
+            {orderButtonLabel}
+          </Button>
+        </div>
       </div>
 
       <AddressFormDialog
@@ -593,11 +693,26 @@ export function CheckoutManager() {
   );
 }
 
-function SummaryLine({ label, value }: { label: string; value: string }) {
+function SummaryLine({
+  label,
+  value,
+  muted = false,
+}: {
+  label: string;
+  value: string;
+  muted?: boolean;
+}) {
   return (
     <div className='flex justify-between gap-4'>
       <dt className='text-muted-foreground'>{label}</dt>
-      <dd className='tabular-nums'>{value}</dd>
+      <dd
+        className={cn(
+          'text-right tabular-nums',
+          muted && 'text-muted-foreground',
+        )}
+      >
+        {value}
+      </dd>
     </div>
   );
 }

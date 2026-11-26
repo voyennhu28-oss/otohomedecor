@@ -10,7 +10,7 @@ export function ArrowLink({ className, children, ...props }: ArrowLinkProps) {
   return (
     <Link
       className={cn(
-        'group/arrow inline-flex items-center gap-2 text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4',
+        'group/arrow inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4',
         className,
       )}
       {...props}

@@ -111,7 +111,7 @@ describe('ProductsService', () => {
 
   describe('findPublicList', () => {
     it('phân trang; count dùng cùng where với findMany', async () => {
-      product.findMany.mockResolvedValue([{ id: 'p1' }]);
+      product.findMany.mockResolvedValue([{ id: 'p1', variants: [] }]);
       product.count.mockResolvedValue(45);
 
       const result = await service.findPublicList(
@@ -126,7 +126,7 @@ describe('ProductsService', () => {
       });
       expect(product.count).toHaveBeenCalledWith({ where: args.where });
       expect(result).toEqual({
-        list: [{ id: 'p1' }],
+        list: [{ id: 'p1', inStock: false, compareAtPrice: null }],
         totalItems: 45,
         totalPages: 3,
       });
@@ -572,6 +572,33 @@ describe('ProductsService', () => {
         where: { status: 'active', isFeatured: true },
         take: 6,
       });
+    });
+
+    it('findFeatured: thiếu sản phẩm nổi bật thì bù sản phẩm đang bán mới nhất', async () => {
+      product.findMany
+        .mockResolvedValueOnce([{ id: 'f1', variants: [] }])
+        .mockResolvedValueOnce([
+          { id: 'n1', variants: [] },
+          { id: 'n2', variants: [] },
+        ]);
+
+      const result = await service.findFeatured(3);
+
+      expect(product.findMany.mock.calls[1][0]).toMatchObject({
+        where: { status: 'active', id: { notIn: ['f1'] } },
+        orderBy: { createdAt: 'desc' },
+        take: 2,
+      });
+      expect(result.map((p) => p.id)).toEqual(['f1', 'n1', 'n2']);
+    });
+
+    it('findFeatured: đủ sản phẩm nổi bật thì không truy vấn thêm', async () => {
+      product.findMany.mockResolvedValueOnce([
+        { id: 'f1', variants: [] },
+        { id: 'f2', variants: [] },
+      ]);
+      await service.findFeatured(2);
+      expect(product.findMany).toHaveBeenCalledTimes(1);
     });
 
     it('getFilterOptions theo danh mục: lọc theo ID danh mục và con cháu', async () => {

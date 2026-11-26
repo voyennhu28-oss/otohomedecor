@@ -96,18 +96,17 @@ export function ProductReviews({
         <div className='flex flex-col items-start gap-3 rounded-lg bg-secondary/40 p-8'>
           <p className='font-heading text-2xl'>Chưa có đánh giá</p>
           <p className='max-w-[52ch] text-sm leading-relaxed text-muted-foreground'>
-            Đánh giá được viết sau khi đơn hàng đã giao. Bạn có thể là người đầu
-            tiên kể về chiếc đèn này.
+            Đánh giá được viết từ trang Đơn hàng sau khi bạn nhận đèn. Bạn có
+            thể là người đầu tiên kể về chiếc đèn này.
           </p>
-          {me && (
+          {myStoredReview && (
             <Button
               type='button'
               variant='outline'
-              size='sm'
               onClick={openReviewDialog}
-              className='mt-1 rounded-sm border-foreground label-caps hover:bg-foreground hover:text-background'
+              className='mt-1 h-11 rounded-sm border-foreground px-5 label-caps hover:bg-foreground hover:text-background'
             >
-              {myStoredReview ? 'Sửa đánh giá của bạn' : 'Viết đánh giá'}
+              Sửa đánh giá của bạn
             </Button>
           )}
         </div>
@@ -145,14 +144,14 @@ export function ProductReviews({
               setRating((current) => (current === star ? undefined : star))
             }
           />
-          {me && (
+          {myStoredReview && (
             <Button
               type='button'
               variant='outline'
               onClick={openReviewDialog}
               className='h-11 w-fit rounded-sm border-foreground px-5 label-caps hover:bg-foreground hover:text-background'
             >
-              {myStoredReview ? 'Sửa đánh giá của bạn' : 'Viết đánh giá'}
+              Sửa đánh giá của bạn
             </Button>
           )}
         </div>

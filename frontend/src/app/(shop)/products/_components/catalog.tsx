@@ -22,6 +22,7 @@ import {
   getCatalogProducts,
   getCategoryTree,
   getProductFilters,
+  getStockedCollectionSlugs,
   getVisibleCollections,
 } from '@/features/catalog/queries';
 import type { PublicCategoryNode } from '@/features/categories/types';
@@ -43,17 +44,29 @@ export async function Catalog({
   searchParams: Promise<CatalogSearchParams>;
 }) {
   const query = parseCatalogQuery(await searchParams);
-  const [page, options, categories, collections] = await Promise.all([
+  const [page, options, categories, collections, stocked] = await Promise.all([
     getCatalogProducts(query),
     getProductFilters(query.category, query.collection),
     getCategoryTree(),
     getVisibleCollections(),
+    getStockedCollectionSlugs(),
   ]);
 
   const collection = collections.find((item) => item.slug === query.collection);
   const category = findCategory(categories, query.category);
   const activeFilters = getActiveFilters(query, { categories, collections });
-  const filterProps = { query, options, categories, collections };
+  const filterProps = {
+    query,
+    options,
+    categories,
+    collections: stocked
+      ? collections.filter(
+          (item) =>
+            stocked.includes(item.slug) || item.slug === query.collection,
+        )
+      : collections,
+  };
+  const scoped = Boolean(query.collection || query.category);
 
   return (
     <CatalogNavProvider>
@@ -119,8 +132,18 @@ export async function Catalog({
                       ? 'Thử bỏ bớt bộ lọc, hoặc nhắn cho cửa hàng để đặt làm theo ý bạn.'
                       : 'Xưởng đang hoàn thiện những mẫu mới. Bạn quay lại sau nhé.'
                   }
-                  href={catalogHref(clearedQuery({ ...query, q: undefined }))}
-                  action={activeFilters.length > 0 ? 'Xóa bộ lọc' : undefined}
+                  href={
+                    scoped
+                      ? '/products'
+                      : catalogHref(clearedQuery({ ...query, q: undefined }))
+                  }
+                  action={
+                    scoped
+                      ? 'Xem tất cả sản phẩm'
+                      : activeFilters.length > 0
+                        ? 'Xóa bộ lọc'
+                        : undefined
+                  }
                 />
               ) : (
                 <>
@@ -141,8 +164,8 @@ export async function Catalog({
 
 function CatalogHeader({ category }: { category?: PublicCategoryNode }) {
   return (
-    <header className='container mx-auto grid gap-6 px-6 pt-14 pb-12 md:grid-cols-12 md:items-end md:pt-20 md:pb-16'>
-      <div className='flex flex-col gap-5 md:col-span-7'>
+    <header className='container mx-auto grid gap-4 px-6 pt-8 pb-6 md:grid-cols-12 md:items-end md:pt-12 md:pb-10'>
+      <div className='flex flex-col gap-3 md:col-span-7'>
         <p className='label-caps text-muted-foreground motion-safe:animate-rise'>
           {category ? 'Danh mục' : 'Cửa hàng'}
         </p>
@@ -153,9 +176,8 @@ function CatalogHeader({ category }: { category?: PublicCategoryNode }) {
           className='[animation-delay:120ms] motion-safe:animate-rise'
         />
       </div>
-      <p className='max-w-prose text-base leading-relaxed text-muted-foreground [animation-delay:240ms] motion-safe:animate-rise md:col-span-5'>
-        {category?.description ??
-          'Mỗi chiếc đèn được ghép tay từ vỏ sò thật, nên vân vỏ ở chiếc bạn nhận sẽ khác ảnh một chút. Đó là dấu tay riêng của từng chiếc.'}
+      <p className='hidden max-w-prose text-base leading-relaxed text-muted-foreground [animation-delay:240ms] motion-safe:animate-rise sm:block md:col-span-5'>
+        {category?.description ?? 'Đèn trang trí ghép tay từ vỏ sò thật.'}
       </p>
     </header>
   );
@@ -197,7 +219,12 @@ function CollectionHero({ collection }: { collection: PublicCollection }) {
 
 function ProductGrid({ products }: { products: ProductCard[] }) {
   return (
-    <ul className='grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 md:gap-y-16 xl:grid-cols-3'>
+    <ul
+      className={cn(
+        'grid gap-x-4 gap-y-12 sm:gap-x-6 md:gap-y-16 xl:grid-cols-3',
+        products.length === 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2',
+      )}
+    >
       {products.map((product, index) => (
         <li
           key={product.id}

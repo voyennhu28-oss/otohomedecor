@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ImagePlaceholder } from '@/components/image-placeholder';
 import { RemoteImage } from '@/components/remote-image';
 import type { ProductCard } from '@/features/products/types';
+import { discountPercent } from '@/features/products/variants';
 import { formatVND } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -22,6 +23,11 @@ function priceText({ minPrice, maxPrice }: ProductCard) {
     : `Từ ${formatVND(minPrice)}`;
 }
 
+function stockBadge({ inStock, allowBackorder }: ProductCard) {
+  if (inStock) return null;
+  return allowBackorder ? 'Làm theo đơn' : 'Tạm hết hàng';
+}
+
 export function ProductTile({
   product,
   sizes = '(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 78vw',
@@ -31,6 +37,11 @@ export function ProductTile({
   const [cover, hover] = [...product.images].sort(
     (a, b) => a.sortOrder - b.sortOrder,
   );
+  const badge = stockBadge(product);
+  const discount =
+    product.minPrice > 0
+      ? discountPercent(product.minPrice, product.compareAtPrice)
+      : null;
 
   return (
     <Link
@@ -65,10 +76,19 @@ export function ProductTile({
             className='absolute inset-0 h-full'
           />
         )}
-        {product.allowBackorder && (
-          <span className='absolute top-3 left-3 rounded-sm bg-background/90 px-2 py-1 text-[11px] tracking-[0.12em] uppercase'>
-            Làm theo đơn
-          </span>
+        {(badge || discount !== null) && (
+          <div className='absolute top-3 left-3 flex flex-wrap gap-1.5'>
+            {discount !== null && (
+              <span className='rounded-sm bg-foreground px-2 py-1 text-[11px] font-medium text-background tabular-nums'>
+                −{discount}%
+              </span>
+            )}
+            {badge && (
+              <span className='rounded-sm bg-background/90 px-2 py-1 text-[11px] tracking-[0.12em] uppercase'>
+                {badge}
+              </span>
+            )}
+          </div>
         )}
       </div>
 
@@ -94,6 +114,12 @@ export function ProductTile({
           )}
           <p className='mt-3 flex flex-wrap items-baseline gap-x-3 text-base tabular-nums'>
             {priceText(product)}
+            {discount !== null && product.compareAtPrice && (
+              <span className='text-sm text-muted-foreground line-through'>
+                <span className='sr-only'>Giá gốc </span>
+                {formatVND(product.compareAtPrice)}
+              </span>
+            )}
             {product.ratingCount > 0 && (
               <span
                 className='text-xs text-muted-foreground'

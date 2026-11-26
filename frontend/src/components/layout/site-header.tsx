@@ -10,19 +10,20 @@ import { HeaderUserMenu } from './header-user-menu';
 import { MobileNav } from './mobile-nav';
 import { ShopNavLinks, ShopNavList } from './shop-nav-links';
 
-const NAV_CLASS = 'hidden gap-8 text-[15px] md:flex';
+const NAV_CLASS = 'hidden gap-6 text-[15px] whitespace-nowrap lg:flex xl:gap-8';
 
 export function SiteHeader() {
   return (
     <>
       <header className='sticky top-0 z-40 border-b bg-background/95 backdrop-blur'>
-        <div className='container mx-auto grid h-16 grid-cols-[1fr_auto] items-center gap-6 px-6 md:h-20 md:grid-cols-3'>
+        <div className='container mx-auto grid h-16 grid-cols-[1fr_auto] items-center gap-6 px-6 md:h-20 lg:grid-cols-3'>
           <Suspense fallback={<ShopNavList className={NAV_CLASS} />}>
             <ShopNavLinks className={NAV_CLASS} />
           </Suspense>
           <Link
             href='/'
-            className='order-first outline-none focus-visible:ring-2 focus-visible:ring-ring md:order-0 md:justify-self-center'
+            aria-label='Trang chủ O The o'
+            className='order-first outline-none focus-visible:ring-2 focus-visible:ring-ring lg:order-0 lg:justify-self-center'
           >
             <BrandLogo
               eager
@@ -30,12 +31,12 @@ export function SiteHeader() {
               className='h-11 md:h-16'
             />
           </Link>
-          <div className='hidden items-center gap-1 justify-self-end md:flex'>
+          <div className='hidden items-center gap-1 justify-self-end lg:flex'>
             <HeaderWishlistButton />
             <HeaderCartButton />
             <HeaderUserMenu className='ml-2' />
           </div>
-          <div className='flex items-center gap-1 justify-self-end md:hidden'>
+          <div className='flex items-center gap-1 justify-self-end lg:hidden'>
             <HeaderWishlistButton />
             <HeaderCartButton />
             <MobileNav />
