@@ -130,22 +130,43 @@ describe('UsersService', () => {
       );
     });
 
-    it('addToWishlist: atomic, chỉ push khi chưa có (thêm 2 lần không trùng)', async () => {
-      user.findUnique.mockResolvedValueOnce({ wishlistProductIDs: [P1] });
+    it('addToWishlist: đọc + ghi trong transaction, thêm vào cuối', async () => {
+      user.findFirst.mockResolvedValue({ wishlistProductIDs: [P2] });
+
+      await expect(service.addToWishlist(USER_ID, P1)).resolves.toEqual({
+        wishlistProductIDs: [P2, P1],
+      });
+
+      expect(products.ensureActive).toHaveBeenCalledWith(P1);
+      expect(transaction).toHaveBeenCalledTimes(1);
+      expect(user.findFirst.mock.calls[0][0].where).toEqual({
+        id: USER_ID,
+        ...NOT_DELETED,
+      });
+      expect(user.update).toHaveBeenCalledWith({
+        where: { id: USER_ID },
+        data: { wishlistProductIDs: { set: [P2, P1] } },
+      });
+    });
+
+    it('addToWishlist: tài khoản cũ chưa có field wishlistProductIDs (Prisma đọc ra []) vẫn ghi được', async () => {
+      user.findFirst.mockResolvedValue({ wishlistProductIDs: [] });
 
       await expect(service.addToWishlist(USER_ID, P1)).resolves.toEqual({
         wishlistProductIDs: [P1],
       });
-
-      expect(products.ensureActive).toHaveBeenCalledWith(P1);
-      expect(user.updateMany).toHaveBeenCalledWith({
-        where: {
-          id: USER_ID,
-          ...NOT_DELETED,
-          NOT: { wishlistProductIDs: { has: P1 } },
-        },
-        data: { wishlistProductIDs: { push: P1 } },
+      expect(user.update).toHaveBeenCalledWith({
+        where: { id: USER_ID },
+        data: { wishlistProductIDs: { set: [P1] } },
       });
+    });
+
+    it('addToWishlist: đã có thì không ghi, không trùng', async () => {
+      user.findFirst.mockResolvedValue({ wishlistProductIDs: [P1] });
+      await expect(service.addToWishlist(USER_ID, P1)).resolves.toEqual({
+        wishlistProductIDs: [P1],
+      });
+      expect(user.update).not.toHaveBeenCalled();
     });
 
     it('addToWishlist: sản phẩm không đang bán → 404, không ghi', async () => {
@@ -153,15 +174,16 @@ describe('UsersService', () => {
       await expect(service.addToWishlist(USER_ID, P1)).rejects.toBeInstanceOf(
         NotFoundException,
       );
-      expect(user.updateMany).not.toHaveBeenCalled();
+      expect(transaction).not.toHaveBeenCalled();
+      expect(user.update).not.toHaveBeenCalled();
     });
 
-    it('addToWishlist: tài khoản đã xóa → không khớp NOT_DELETED (không ghi gì) và 404', async () => {
-      user.updateMany.mockResolvedValue({ count: 0 });
-      user.findUnique.mockResolvedValue(null);
+    it('addToWishlist: tài khoản đã xóa → 404, không ghi', async () => {
+      user.findFirst.mockResolvedValue(null);
       await expect(service.addToWishlist(USER_ID, P1)).rejects.toBeInstanceOf(
         NotFoundException,
       );
+      expect(user.update).not.toHaveBeenCalled();
     });
 
     it('removeFromWishlist: đọc + ghi trong transaction, bỏ đúng sản phẩm', async () => {

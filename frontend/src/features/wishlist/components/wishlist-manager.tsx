@@ -93,7 +93,7 @@ export function WishlistManager() {
     <div className='grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3'>
       {products.map((product) => (
         <div key={product.id} className='flex flex-col gap-3'>
-          <ProductTile product={product} dense />
+          <ProductTile product={product} dense wishlist={false} />
           <Button
             type='button'
             variant='outline'

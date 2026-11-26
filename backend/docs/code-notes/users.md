@@ -49,9 +49,9 @@
 - **rethrowNotFound**: `update` không khớp bản ghi nào (không tồn tại / đã soft delete) → 404 với câu thông báo riêng.
 - **UsersService › updateMe**: 1 lệnh: `where` kèm NOT_DELETED nên tài khoản đã xóa không khớp → P2025 → 404.
 - **UsersService › getWishlist › byID**: Sản phẩm thêm sau hiện trước. Sản phẩm đã ẩn / xóa thì không hiện (vẫn giữ ID trong mảng)
-- **UsersService › addToWishlist**: Atomic: chỉ push khi chưa có, nên gọi 2 lần cũng không bị trùng.
-  Không cần kiểm tra user trước: user đã xóa không khớp NOT_DELETED (không ghi gì),
-- **UsersService › addToWishlist**: và getWishlistIDs ngay sau đó ném 404.
+- **UsersService › addToWishlist**: Đọc rồi ghi lại cả mảng trong transaction (giống removeFromWishlist), đã có thì không ghi nên gọi 2 lần không trùng.
+  Không dùng `updateMany` + `NOT: { has }` + `push`: document User tạo trước ngày 26/11/2026 không có field `wishlistProductIDs` (Prisma không ghi mảng scalar khi `create` không truyền), điều kiện `NOT has` không khớp nên lệnh chạy qua mà không ghi gì, API vẫn báo thành công với mảng rỗng. Prisma đọc field thiếu ra `[]` nên cách đọc rồi `set` chạy đúng cả với document cũ.
+- **UsersService › create**: luôn ghi `wishlistProductIDs: []` để document mới có sẵn field.
 - **UsersService › removeFromWishlist**: Prisma + MongoDB không có `pull` cho mảng scalar, nên phải đọc rồi ghi lại cả mảng.
   Chạy trong transaction: nếu request khác (vd thêm sản phẩm) ghi chen vào giữa thì
 - **UsersService › removeFromWishlist › wishlistProductIDs**: transaction bị xung đột (P2034) và chạy lại với dữ liệu mới, không ghi đè mất.

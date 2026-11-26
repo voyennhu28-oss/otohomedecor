@@ -30,7 +30,7 @@ Nội dung brief nằm ở `src/constants/brand.ts`. Đã dùng cho trang chủ,
 **Admin cần nhập**
 
 - Tạo 3 bộ sưu tập slug `nook`, `muse`, `aura` (tên NOOK / MUSE / AURA), có ảnh bìa. Trang chủ và `/collections` tự ghép câu chuyện theo slug hoặc tên; chưa có thì hiện khung ảnh và link `/products?collection=<slug>`.
-- Ảnh sản phẩm: mỗi mẫu nên có cả ảnh lúc tắt và lúc bật (brief nhấn "Hai vẻ đẹp, một thiết kế"). Thẻ sản phẩm hiện chỉ dùng ảnh bìa; đổi ảnh khi hover là việc có thể làm thêm.
+- Ảnh sản phẩm: mỗi mẫu nên có cả ảnh lúc tắt và lúc bật (brief nhấn "Hai vẻ đẹp, một thiết kế"). Thẻ sản phẩm hiện ảnh thứ nhất (theo thứ tự ảnh) và đổi sang ảnh thứ hai khi hover, nên xếp ảnh lúc tắt trước, ảnh lúc bật sau.
 
 **Brief ghi "Cần xác nhận", chưa đưa lên web**
 

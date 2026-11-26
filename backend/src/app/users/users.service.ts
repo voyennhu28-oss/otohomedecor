@@ -95,15 +95,26 @@ export class UsersService extends PrismaBaseService<'user'> {
   async addToWishlist(userID: string, productID: string) {
     await this.productsService.ensureActive(productID);
 
-    await this.extended.updateMany({
-      where: {
-        id: userID,
-        ...NOT_DELETED,
-        NOT: { wishlistProductIDs: { has: productID } },
-      },
-      data: { wishlistProductIDs: { push: productID } },
-    });
-    return { wishlistProductIDs: await this.getWishlistIDs(userID) };
+    const wishlistProductIDs = await withRetry(() =>
+      this.prismaService.$transaction(async (tx) => {
+        const user = await tx.user.findFirst({
+          where: { id: userID, ...NOT_DELETED },
+          select: { wishlistProductIDs: true },
+        });
+        if (!user) throw userNotFound();
+
+        if (user.wishlistProductIDs.includes(productID)) {
+          return user.wishlistProductIDs;
+        }
+        const next = [...user.wishlistProductIDs, productID];
+        await tx.user.update({
+          where: { id: userID },
+          data: { wishlistProductIDs: { set: next } },
+        });
+        return next;
+      }),
+    );
+    return { wishlistProductIDs };
   }
 
   async removeFromWishlist(userID: string, productID: string) {
@@ -191,7 +202,7 @@ export class UsersService extends PrismaBaseService<'user'> {
 
     const password = await bcrypt.hash(dto.password, SALT_ROUNDS);
     return this.extended.create({
-      data: { ...dto, password },
+      data: { ...dto, password, wishlistProductIDs: [] },
       omit: SENSITIVE_FIELDS,
     });
   }
