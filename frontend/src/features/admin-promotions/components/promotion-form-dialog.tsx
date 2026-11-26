@@ -179,7 +179,9 @@ function PromotionForm({
       <FieldGroup className='no-scrollbar min-h-0 flex-1 gap-6 overflow-y-auto px-6 py-5'>
         <div className='grid gap-5 sm:grid-cols-[200px_1fr]'>
           <Field data-invalid={!!errors.code}>
-            <FieldLabel htmlFor='promotion-code'>Mã</FieldLabel>
+            <FieldLabel htmlFor='promotion-code' required>
+              Mã
+            </FieldLabel>
             <Input
               id='promotion-code'
               autoFocus={!editing}
@@ -193,7 +195,9 @@ function PromotionForm({
             <FieldError errors={[errors.code]} />
           </Field>
           <Field data-invalid={!!errors.name}>
-            <FieldLabel htmlFor='promotion-name'>Tên chương trình</FieldLabel>
+            <FieldLabel htmlFor='promotion-name' required>
+              Tên chương trình
+            </FieldLabel>
             <Input
               id='promotion-name'
               placeholder='vd: Mừng Tết, giảm 10%'
@@ -226,7 +230,7 @@ function PromotionForm({
           {type !== 'free_shipping' && (
             <div className='grid gap-5 sm:grid-cols-2'>
               <Field data-invalid={!!errors.value}>
-                <FieldLabel htmlFor='promotion-value'>
+                <FieldLabel htmlFor='promotion-value' required>
                   {type === 'percentage' ? 'Phần trăm giảm' : 'Số tiền giảm'}
                 </FieldLabel>
                 <NumberInput
@@ -242,12 +246,7 @@ function PromotionForm({
               </Field>
               {type === 'percentage' && (
                 <Field data-invalid={!!errors.maxDiscount}>
-                  <FieldLabel htmlFor='promotion-max'>
-                    Giảm tối đa
-                    <span className='font-normal text-muted-foreground'>
-                      (không bắt buộc)
-                    </span>
-                  </FieldLabel>
+                  <FieldLabel htmlFor='promotion-max'>Giảm tối đa</FieldLabel>
                   <NumberInput
                     id='promotion-max'
                     min={1}
@@ -281,7 +280,7 @@ function PromotionForm({
           <FieldLegend variant='label'>Điều kiện</FieldLegend>
           <div className='grid gap-5 sm:grid-cols-3'>
             <Field data-invalid={!!errors.minOrderValue}>
-              <FieldLabel htmlFor='promotion-min-order'>
+              <FieldLabel htmlFor='promotion-min-order' required>
                 Đơn tối thiểu
               </FieldLabel>
               <NumberInput
@@ -337,7 +336,9 @@ function PromotionForm({
 
         <div className='grid gap-5 sm:grid-cols-2'>
           <Field data-invalid={!!errors.startsAt}>
-            <FieldLabel htmlFor='promotion-starts'>Bắt đầu</FieldLabel>
+            <FieldLabel htmlFor='promotion-starts' required={!!editing}>
+              Bắt đầu
+            </FieldLabel>
             <Input
               id='promotion-starts'
               type='datetime-local'
@@ -369,12 +370,7 @@ function PromotionForm({
         </div>
 
         <Field data-invalid={!!errors.description}>
-          <FieldLabel htmlFor='promotion-description'>
-            Mô tả nội bộ
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='promotion-description'>Mô tả nội bộ</FieldLabel>
           <Textarea
             id='promotion-description'
             rows={2}

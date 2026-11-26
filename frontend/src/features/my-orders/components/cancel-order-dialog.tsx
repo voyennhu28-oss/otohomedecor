@@ -53,7 +53,7 @@ export function CancelOrderDialog({
         <form onSubmit={submit} className='flex flex-col gap-4'>
           <div className='flex flex-col gap-2'>
             <label htmlFor='cancel-reason' className='text-sm font-medium'>
-              Lý do hủy (tùy chọn)
+              Lý do hủy
             </label>
             <Textarea
               id='cancel-reason'

@@ -161,6 +161,15 @@ export function useUploadImages(productID: string) {
   });
 }
 
+export function useSetCoverImage(productID: string) {
+  const setImages = useSetImages(productID);
+  return useMutation({
+    mutationFn: (publicID: string) =>
+      productService.setCoverImage(productID, publicID),
+    onSuccess: setImages,
+  });
+}
+
 export function useDeleteImage(productID: string) {
   const setImages = useSetImages(productID);
   return useMutation({

@@ -119,7 +119,9 @@ function ProfileForm({ user }: { user: User }) {
 
           <div className='grid gap-5 sm:grid-cols-2'>
             <Field data-invalid={!!errors.fullName}>
-              <FieldLabel htmlFor='profile-fullName'>Họ và tên</FieldLabel>
+              <FieldLabel htmlFor='profile-fullName' required>
+                Họ và tên
+              </FieldLabel>
               <Input
                 id='profile-fullName'
                 autoComplete='name'
@@ -146,9 +148,7 @@ function ProfileForm({ user }: { user: User }) {
           </div>
 
           <Field data-invalid={!!errors.avatarUrl}>
-            <FieldLabel htmlFor='profile-avatar'>
-              Ảnh đại diện (URL, tùy chọn)
-            </FieldLabel>
+            <FieldLabel htmlFor='profile-avatar'>Ảnh đại diện (URL)</FieldLabel>
             <Input
               id='profile-avatar'
               type='url'
@@ -217,7 +217,9 @@ function ChangePasswordForm() {
       >
         <FieldGroup className='gap-5'>
           <Field data-invalid={!!errors.oldPassword}>
-            <FieldLabel htmlFor='old-password'>Mật khẩu hiện tại</FieldLabel>
+            <FieldLabel htmlFor='old-password' required>
+              Mật khẩu hiện tại
+            </FieldLabel>
             <PasswordInput
               id='old-password'
               autoComplete='current-password'
@@ -230,7 +232,9 @@ function ChangePasswordForm() {
 
           <div className='grid gap-5 sm:grid-cols-2'>
             <Field data-invalid={!!errors.newPassword}>
-              <FieldLabel htmlFor='new-password'>Mật khẩu mới</FieldLabel>
+              <FieldLabel htmlFor='new-password' required>
+                Mật khẩu mới
+              </FieldLabel>
               <PasswordInput
                 id='new-password'
                 autoComplete='new-password'
@@ -242,7 +246,7 @@ function ChangePasswordForm() {
             </Field>
 
             <Field data-invalid={!!errors.confirmPassword}>
-              <FieldLabel htmlFor='confirm-new-password'>
+              <FieldLabel htmlFor='confirm-new-password' required>
                 Nhập lại mật khẩu mới
               </FieldLabel>
               <PasswordInput

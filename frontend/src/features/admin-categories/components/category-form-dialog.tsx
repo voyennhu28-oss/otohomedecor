@@ -175,7 +175,9 @@ function CategoryForm({
 
       <FieldGroup className='no-scrollbar min-h-0 flex-1 gap-5 overflow-y-auto px-6 py-5'>
         <Field data-invalid={!!errors.name}>
-          <FieldLabel htmlFor='category-name'>Tên danh mục</FieldLabel>
+          <FieldLabel htmlFor='category-name' required>
+            Tên danh mục
+          </FieldLabel>
           <Input
             id='category-name'
             autoFocus
@@ -187,13 +189,8 @@ function CategoryForm({
         </Field>
 
         <Field data-invalid={!!errors.slug}>
-          <FieldLabel htmlFor='category-slug'>
+          <FieldLabel htmlFor='category-slug' required={!!editing}>
             Slug
-            {!editing && (
-              <span className='font-normal text-muted-foreground'>
-                (không bắt buộc)
-              </span>
-            )}
           </FieldLabel>
           <Input
             id='category-slug'
@@ -236,12 +233,7 @@ function CategoryForm({
         </Field>
 
         <Field data-invalid={!!errors.description}>
-          <FieldLabel htmlFor='category-description'>
-            Mô tả
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='category-description'>Mô tả</FieldLabel>
           <Textarea
             id='category-description'
             rows={3}
@@ -252,12 +244,7 @@ function CategoryForm({
         </Field>
 
         <Field data-invalid={!!errors.imageUrl}>
-          <FieldLabel htmlFor='category-image'>
-            Ảnh đại diện (URL)
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='category-image'>Ảnh đại diện (URL)</FieldLabel>
           <div className='flex items-start gap-3'>
             <div className='flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-sm border bg-muted'>
               {previewUrl && (
@@ -283,7 +270,9 @@ function CategoryForm({
 
         <div className='grid gap-5 sm:grid-cols-2'>
           <Field data-invalid={!!errors.sortOrder}>
-            <FieldLabel htmlFor='category-sort'>Thứ tự</FieldLabel>
+            <FieldLabel htmlFor='category-sort' required>
+              Thứ tự
+            </FieldLabel>
             <Input
               id='category-sort'
               type='number'

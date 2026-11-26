@@ -270,7 +270,12 @@ function ReviewDialogInner({
             className='flex flex-col gap-5'
           >
             <div className='flex flex-col gap-2'>
-              <span className='text-sm font-medium'>Mức độ hài lòng</span>
+              <span className='text-sm font-medium'>
+                Mức độ hài lòng
+                <span aria-hidden='true' className='ml-0.5 text-destructive'>
+                  *
+                </span>
+              </span>
               <div className='flex items-center gap-1'>
                 {STARS.map((star) => (
                   <button
@@ -300,7 +305,7 @@ function ReviewDialogInner({
 
             <div className='flex flex-col gap-2'>
               <label htmlFor='review-comment' className='text-sm font-medium'>
-                Nhận xét (tùy chọn)
+                Nhận xét
               </label>
               <Textarea
                 id='review-comment'

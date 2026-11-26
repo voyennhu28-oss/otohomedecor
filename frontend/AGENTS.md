@@ -159,6 +159,7 @@ src/
 
 - `react-hook-form` + `zodResolver`. Schema đặt ở `features/<domain>/schemas.ts`.
 - Rule validate (độ dài, bắt buộc...) giữ giống DTO của backend. Lỗi từ server đưa vào `setError` hoặc toast.
+- Ô bắt buộc (theo schema) dùng `<FieldLabel required>` để hiện `*` đỏ. Ô không bắt buộc để nhãn bình thường, không ghi "(không bắt buộc)" / "(tùy chọn)". Công tắc, ô chọn luôn có giá trị thì không gắn `*`.
 
 ## Biến môi trường
 

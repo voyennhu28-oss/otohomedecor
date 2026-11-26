@@ -14,7 +14,11 @@ const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0]);
 
 describe('AdminProductImagesController', () => {
   let app: INestApplication;
-  const imagesService = { upload: jest.fn(), remove: jest.fn() };
+  const imagesService = {
+    upload: jest.fn(),
+    remove: jest.fn(),
+    setCover: jest.fn(),
+  };
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -36,6 +40,7 @@ describe('AdminProductImagesController', () => {
       Promise.resolve(files.map((_, i) => ({ sortOrder: i }))),
     );
     imagesService.remove.mockResolvedValue([]);
+    imagesService.setCover.mockResolvedValue([]);
   });
 
   it('chỉ admin (gắn @AdminOnly ở cấp class)', () => {
@@ -107,6 +112,24 @@ describe('AdminProductImagesController', () => {
       const res = await req;
       expect(res.status).toBe(400);
       expect(imagesService.upload).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('PATCH /admin/products/:productID/images/:publicID/cover', () => {
+    it('chuyển productID + publicID cho service', async () => {
+      const res = await request(app.getHttpServer()).patch(
+        `${URL}/hd-product-x/cover`,
+      );
+      expect(res.status).toBe(200);
+      expect(imagesService.setCover).toHaveBeenCalledWith(P, 'hd-product-x');
+    });
+
+    it('productID sai định dạng → 400', async () => {
+      const res = await request(app.getHttpServer()).patch(
+        '/admin/products/123/images/hd-product-x/cover',
+      );
+      expect(res.status).toBe(400);
+      expect(imagesService.setCover).not.toHaveBeenCalled();
     });
   });
 

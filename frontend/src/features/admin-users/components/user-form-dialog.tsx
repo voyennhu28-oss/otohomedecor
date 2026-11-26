@@ -240,7 +240,9 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
       </DialogHeader>
       <FieldGroup className='no-scrollbar min-h-0 flex-1 gap-5 overflow-y-auto px-6 py-5'>
         <Field data-invalid={!!errors.fullName}>
-          <FieldLabel htmlFor='user-name'>Họ và tên</FieldLabel>
+          <FieldLabel htmlFor='user-name' required>
+            Họ và tên
+          </FieldLabel>
           <Input
             id='user-name'
             autoFocus
@@ -251,7 +253,9 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
           <FieldError errors={[errors.fullName]} />
         </Field>
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor='user-email'>Email</FieldLabel>
+          <FieldLabel htmlFor='user-email' required>
+            Email
+          </FieldLabel>
           <Input
             id='user-email'
             type='email'
@@ -263,7 +267,9 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
           <FieldError errors={[errors.email]} />
         </Field>
         <Field data-invalid={!!errors.password}>
-          <FieldLabel htmlFor='user-password'>Mật khẩu</FieldLabel>
+          <FieldLabel htmlFor='user-password' required>
+            Mật khẩu
+          </FieldLabel>
           <PasswordInput
             id='user-password'
             autoComplete='new-password'
@@ -277,12 +283,7 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
           )}
         </Field>
         <Field data-invalid={!!errors.phone}>
-          <FieldLabel htmlFor='user-phone'>
-            Số điện thoại
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='user-phone'>Số điện thoại</FieldLabel>
           <Input
             id='user-phone'
             type='tel'
@@ -362,7 +363,9 @@ function EditUserForm({
       </DialogHeader>
       <FieldGroup className='no-scrollbar min-h-0 flex-1 gap-5 overflow-y-auto px-6 py-5'>
         <Field data-invalid={!!errors.fullName}>
-          <FieldLabel htmlFor='user-name'>Họ và tên</FieldLabel>
+          <FieldLabel htmlFor='user-name' required>
+            Họ và tên
+          </FieldLabel>
           <Input
             id='user-name'
             aria-invalid={!!errors.fullName}

@@ -179,7 +179,9 @@ function ZoneForm({
       <FieldGroup className='no-scrollbar min-h-0 flex-1 gap-6 overflow-y-auto px-6 py-5'>
         <div className='grid gap-5 sm:grid-cols-[1fr_160px]'>
           <Field data-invalid={!!errors.name}>
-            <FieldLabel htmlFor='zone-name'>Tên vùng</FieldLabel>
+            <FieldLabel htmlFor='zone-name' required>
+              Tên vùng
+            </FieldLabel>
             <Input
               id='zone-name'
               autoFocus={!editing}
@@ -190,7 +192,9 @@ function ZoneForm({
             <FieldError errors={[errors.name]} />
           </Field>
           <Field data-invalid={!!errors.estimatedDays}>
-            <FieldLabel htmlFor='zone-days'>Thời gian giao</FieldLabel>
+            <FieldLabel htmlFor='zone-days' required>
+              Thời gian giao
+            </FieldLabel>
             <NumberInput
               id='zone-days'
               min={1}
@@ -210,7 +214,7 @@ function ZoneForm({
           name='provinces'
           render={({ field, fieldState }) => (
             <Field data-invalid={!!fieldState.error}>
-              <FieldLabel>Tỉnh / thành giao được</FieldLabel>
+              <FieldLabel required>Tỉnh / thành giao được</FieldLabel>
               <ProvincePicker
                 value={field.value}
                 onChange={field.onChange}
@@ -227,7 +231,9 @@ function ZoneForm({
           <FieldLegend variant='label'>Biểu phí</FieldLegend>
           <div className='grid gap-5 sm:grid-cols-3'>
             <Field data-invalid={!!errors.baseFee}>
-              <FieldLabel htmlFor='zone-base-fee'>Phí cơ bản</FieldLabel>
+              <FieldLabel htmlFor='zone-base-fee' required>
+                Phí cơ bản
+              </FieldLabel>
               <NumberInput
                 id='zone-base-fee'
                 min={0}
@@ -239,7 +245,7 @@ function ZoneForm({
               <FieldError errors={[errors.baseFee]} />
             </Field>
             <Field data-invalid={!!errors.baseWeightKg}>
-              <FieldLabel htmlFor='zone-base-weight'>
+              <FieldLabel htmlFor='zone-base-weight' required>
                 Cho bao nhiêu kg đầu
               </FieldLabel>
               <NumberInput
@@ -253,7 +259,9 @@ function ZoneForm({
               <FieldError errors={[errors.baseWeightKg]} />
             </Field>
             <Field data-invalid={!!errors.feePerKg}>
-              <FieldLabel htmlFor='zone-per-kg'>Mỗi kg tiếp theo</FieldLabel>
+              <FieldLabel htmlFor='zone-per-kg' required>
+                Mỗi kg tiếp theo
+              </FieldLabel>
               <NumberInput
                 id='zone-per-kg'
                 min={0}
@@ -265,7 +273,9 @@ function ZoneForm({
               <FieldError errors={[errors.feePerKg]} />
             </Field>
             <Field data-invalid={!!errors.bulkySurcharge}>
-              <FieldLabel htmlFor='zone-bulky'>Phụ phí cồng kềnh</FieldLabel>
+              <FieldLabel htmlFor='zone-bulky' required>
+                Phụ phí cồng kềnh
+              </FieldLabel>
               <NumberInput
                 id='zone-bulky'
                 min={0}
@@ -288,9 +298,6 @@ function ZoneForm({
             >
               <FieldLabel htmlFor='zone-free'>
                 Miễn phí ship cho đơn từ
-                <span className='font-normal text-muted-foreground'>
-                  (không bắt buộc)
-                </span>
               </FieldLabel>
               <NumberInput
                 id='zone-free'

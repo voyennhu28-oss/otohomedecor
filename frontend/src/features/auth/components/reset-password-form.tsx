@@ -76,7 +76,9 @@ export function ResetPasswordForm() {
     >
       <FieldGroup className='gap-6'>
         <Field data-invalid={!!errors.newPassword}>
-          <FieldLabel htmlFor='newPassword'>Mật khẩu mới</FieldLabel>
+          <FieldLabel htmlFor='newPassword' required>
+            Mật khẩu mới
+          </FieldLabel>
           <PasswordInput
             id='newPassword'
             autoComplete='new-password'
@@ -95,7 +97,7 @@ export function ResetPasswordForm() {
         </Field>
 
         <Field data-invalid={!!errors.confirmPassword}>
-          <FieldLabel htmlFor='confirmPassword'>
+          <FieldLabel htmlFor='confirmPassword' required>
             Nhập lại mật khẩu mới
           </FieldLabel>
           <PasswordInput

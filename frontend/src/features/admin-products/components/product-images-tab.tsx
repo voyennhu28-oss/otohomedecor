@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   useDeleteImage,
+  useSetCoverImage,
   useUploadImages,
 } from '@/features/admin-products/hooks/use-admin-products';
 import type { AdminProductDetail, ImageItem } from '@/features/products/types';
@@ -30,6 +31,7 @@ export function ProductImagesTab({ product }: { product: AdminProductDetail }) {
   const [deleting, setDeleting] = useState<ImageItem | null>(null);
   const upload = useUploadImages(product.id);
   const remove = useDeleteImage(product.id);
+  const setCover = useSetCoverImage(product.id);
   const images = [...product.images].sort((a, b) => a.sortOrder - b.sortOrder);
 
   const handleFiles = (list: FileList | null) => {
@@ -44,6 +46,12 @@ export function ProductImagesTab({ product }: { product: AdminProductDetail }) {
       onError: (err) => setError(err.message),
     });
   };
+
+  const handleSetCover = (publicID: string) =>
+    setCover.mutate(publicID, {
+      onSuccess: () => toast.success('Đã đặt ảnh bìa'),
+      onError: (err) => toast.error(err.message),
+    });
 
   const confirmContent: ConfirmContent | null = deleting && {
     title: 'Xóa ảnh?',
@@ -100,7 +108,7 @@ export function ProductImagesTab({ product }: { product: AdminProductDetail }) {
 
       {images.length === 0 && !upload.isPending ? (
         <p className='text-sm text-muted-foreground'>
-          Chưa có ảnh. Ảnh đầu tiên là ảnh đại diện ở danh sách sản phẩm.
+          Chưa có ảnh. Ảnh đầu tiên tải lên sẽ là ảnh bìa.
         </p>
       ) : (
         <>
@@ -117,10 +125,27 @@ export function ProductImagesTab({ product }: { product: AdminProductDetail }) {
                   loading='lazy'
                   className='aspect-square w-full object-cover'
                 />
-                {index === 0 && (
+                {index === 0 ? (
                   <span className='absolute top-2 left-2 rounded-sm bg-background/90 px-1.5 py-0.5 text-[11px] font-medium'>
-                    Ảnh đại diện
+                    Ảnh bìa
                   </span>
+                ) : (
+                  image.publicID && (
+                    <Button
+                      variant='secondary'
+                      size='xs'
+                      className='absolute bottom-2 left-2 rounded-sm bg-background/90 opacity-100 shadow-sm disabled:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
+                      disabled={setCover.isPending}
+                      onClick={() =>
+                        image.publicID && handleSetCover(image.publicID)
+                      }
+                    >
+                      {setCover.isPending &&
+                      setCover.variables === image.publicID
+                        ? 'Đang đặt…'
+                        : 'Đặt làm ảnh bìa'}
+                    </Button>
+                  )
                 )}
                 {image.publicID && (
                   <Button
@@ -143,8 +168,8 @@ export function ProductImagesTab({ product }: { product: AdminProductDetail }) {
               ))}
           </ul>
           <p className='text-xs text-muted-foreground'>
-            Ảnh xếp theo thứ tự tải lên, ảnh đầu là ảnh đại diện. Muốn đổi ảnh
-            đại diện: xóa rồi tải lại theo thứ tự mong muốn.
+            Ảnh bìa hiện ở danh sách sản phẩm, giỏ hàng và đơn hàng. Di chuột
+            vào ảnh khác rồi bấm &quot;Đặt làm ảnh bìa&quot; để đổi.
           </p>
         </>
       )}

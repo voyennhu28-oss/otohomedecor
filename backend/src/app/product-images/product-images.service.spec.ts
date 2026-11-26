@@ -22,6 +22,7 @@ describe('ProductImagesService', () => {
     findOneOrThrow: jest.Mock;
     appendImages: jest.Mock;
     removeImage: jest.Mock;
+    setCoverImage: jest.Mock;
   };
 
   beforeEach(() => {
@@ -39,6 +40,7 @@ describe('ProductImagesService', () => {
       findOneOrThrow: jest.fn().mockResolvedValue({ id: P }),
       appendImages: jest.fn((_id, images) => Promise.resolve(images)),
       removeImage: jest.fn().mockResolvedValue([]),
+      setCoverImage: jest.fn().mockResolvedValue([]),
     };
     service = new ProductImagesService(
       products as unknown as ProductsService,
@@ -134,6 +136,15 @@ describe('ProductImagesService', () => {
       await expect(service.upload(P, [])).rejects.toBeInstanceOf(
         BadRequestException,
       );
+    });
+  });
+
+  describe('setCover', () => {
+    it('chuyển cho ProductsService, không đụng Cloudinary', async () => {
+      await service.setCover(P, 'hd-product-x');
+      expect(products.setCoverImage).toHaveBeenCalledWith(P, 'hd-product-x');
+      expect(strategy.upload).not.toHaveBeenCalled();
+      expect(strategy.remove).not.toHaveBeenCalled();
     });
   });
 

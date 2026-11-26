@@ -2,6 +2,7 @@ import {
   Controller,
   Delete,
   Param,
+  Patch,
   Post,
   UploadedFiles,
   UseInterceptors,
@@ -51,6 +52,11 @@ export class AdminProductImagesController {
     @UploadedFiles() files: UploadedImage[],
   ) {
     return this.imagesService.upload(productID, files);
+  }
+
+  @Patch(':publicID/cover')
+  setCover(@Param() { productID, publicID }: ProductImageParamDto) {
+    return this.imagesService.setCover(productID, publicID);
   }
 
   @Delete(':publicID')

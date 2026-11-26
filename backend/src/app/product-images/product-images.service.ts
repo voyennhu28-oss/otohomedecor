@@ -20,6 +20,10 @@ export class ProductImagesService {
     });
   }
 
+  setCover(productID: string, publicID: string) {
+    return this.productsService.setCoverImage(productID, publicID);
+  }
+
   async remove(productID: string, publicID: string) {
     const images = await this.productsService.removeImage(productID, publicID);
     this.imageUpload.destroyQuietly([publicID]);

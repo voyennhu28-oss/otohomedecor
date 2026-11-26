@@ -146,7 +146,7 @@ function StockForm({
       </div>
 
       <Field data-invalid={!!error}>
-        <FieldLabel htmlFor='stock-amount'>
+        <FieldLabel htmlFor='stock-amount' required>
           {mode === 'set' ? 'Tồn kho mới' : 'Số lượng cộng / trừ'}
         </FieldLabel>
         <NumberInput

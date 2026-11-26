@@ -57,7 +57,9 @@ export function VariantFields({
     <div className='flex flex-col gap-5'>
       <div className='grid gap-4 sm:grid-cols-[1fr_200px]'>
         <Field data-invalid={!!error('name')}>
-          <FieldLabel htmlFor={id('name')}>Tên biến thể</FieldLabel>
+          <FieldLabel htmlFor={id('name')} required>
+            Tên biến thể
+          </FieldLabel>
           <Input
             id={id('name')}
             placeholder='vd: Đèn sò điệp - Size M'
@@ -67,7 +69,9 @@ export function VariantFields({
           <FieldError errors={[error('name')]} />
         </Field>
         <Field data-invalid={!!error('sku')}>
-          <FieldLabel htmlFor={id('sku')}>SKU</FieldLabel>
+          <FieldLabel htmlFor={id('sku')} required>
+            SKU
+          </FieldLabel>
           <Input
             id={id('sku')}
             spellCheck={false}
@@ -87,7 +91,9 @@ export function VariantFields({
         )}
       >
         <Field data-invalid={!!error('price')}>
-          <FieldLabel htmlFor={id('price')}>Giá bán</FieldLabel>
+          <FieldLabel htmlFor={id('price')} required>
+            Giá bán
+          </FieldLabel>
           <NumberInput
             id={id('price')}
             min={1}
@@ -104,10 +110,7 @@ export function VariantFields({
           )}
         </Field>
         <Field data-invalid={!!error('compareAtPrice')}>
-          <FieldLabel htmlFor={id('compareAtPrice')}>
-            Giá gạch ngang
-            <span className='font-normal text-muted-foreground'>(nếu có)</span>
-          </FieldLabel>
+          <FieldLabel htmlFor={id('compareAtPrice')}>Giá gạch ngang</FieldLabel>
           <NumberInput
             id={id('compareAtPrice')}
             min={0}
@@ -128,7 +131,9 @@ export function VariantFields({
         </Field>
         {showStock && (
           <Field data-invalid={!!error('stock')}>
-            <FieldLabel htmlFor={id('stock')}>Tồn kho</FieldLabel>
+            <FieldLabel htmlFor={id('stock')} required>
+              Tồn kho
+            </FieldLabel>
             <NumberInput
               id={id('stock')}
               min={0}
@@ -165,7 +170,9 @@ export function VariantFields({
           </Field>
         ))}
         <Field data-invalid={!!error('weightKg')}>
-          <FieldLabel htmlFor={id('weightKg')}>Khối lượng</FieldLabel>
+          <FieldLabel htmlFor={id('weightKg')} required>
+            Khối lượng
+          </FieldLabel>
           <NumberInput
             id={id('weightKg')}
             min={0}

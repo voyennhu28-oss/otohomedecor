@@ -72,6 +72,11 @@ export const productService = {
     return api.post<ImageItem[]>(`/admin/products/${productID}/images`, form);
   },
 
+  setCoverImage: (productID: string, publicID: string) =>
+    api.patch<ImageItem[]>(
+      `/admin/products/${productID}/images/${encodeURIComponent(publicID)}/cover`,
+    ),
+
   removeImage: (productID: string, publicID: string) =>
     api.delete<ImageItem[]>(
       `/admin/products/${productID}/images/${encodeURIComponent(publicID)}`,

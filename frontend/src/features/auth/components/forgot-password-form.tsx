@@ -75,7 +75,9 @@ export function ForgotPasswordForm() {
     >
       <FieldGroup className='gap-6'>
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor='email'>Email</FieldLabel>
+          <FieldLabel htmlFor='email' required>
+            Email
+          </FieldLabel>
           <Input
             id='email'
             type='email'

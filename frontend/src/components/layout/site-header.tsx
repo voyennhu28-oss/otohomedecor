@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { BrandLogo } from '@/components/brand-logo';
 import { CartSheet } from '@/features/cart/components/cart-sheet';
 import { HeaderCartButton } from '@/features/cart/components/header-cart-button';
+import { HeaderWishlistButton } from '@/features/wishlist/components/header-wishlist-button';
 
 import { HeaderUserMenu } from './header-user-menu';
 import { MobileNav } from './mobile-nav';
@@ -29,11 +30,13 @@ export function SiteHeader() {
               className='h-11 md:h-16'
             />
           </Link>
-          <div className='hidden items-center gap-3 justify-self-end md:flex'>
-            <HeaderUserMenu />
+          <div className='hidden items-center gap-1 justify-self-end md:flex'>
+            <HeaderWishlistButton />
             <HeaderCartButton />
+            <HeaderUserMenu className='ml-2' />
           </div>
           <div className='flex items-center gap-1 justify-self-end md:hidden'>
+            <HeaderWishlistButton />
             <HeaderCartButton />
             <MobileNav />
           </div>

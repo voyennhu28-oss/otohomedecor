@@ -177,13 +177,8 @@ function ActionForm({
       )}
 
       <Field data-invalid={touched && !!noteError}>
-        <FieldLabel htmlFor='order-action-note'>
+        <FieldLabel htmlFor='order-action-note' required={isCancel}>
           {isCancel ? 'Lý do hủy' : 'Ghi chú'}
-          {!isCancel && (
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          )}
         </FieldLabel>
         <Textarea
           id='order-action-note'

@@ -730,6 +730,35 @@ describe('ProductsService', () => {
       expect(product.update).not.toHaveBeenCalled();
     });
 
+    it('setCoverImage: đưa ảnh lên đầu, đánh lại sortOrder từ 0; ảnh không có → 404', async () => {
+      product.findFirst.mockResolvedValue({
+        images: [
+          { url: 'c', publicID: 'c', alt: null, sortOrder: 7 },
+          { url: 'a', publicID: 'a', alt: null, sortOrder: 0 },
+          { url: 'b', publicID: 'b', alt: null, sortOrder: 2 },
+        ],
+      });
+
+      const images = await service.setCoverImage('p1', 'b');
+
+      expect(transaction).toHaveBeenCalledTimes(1);
+      expect(images).toEqual([
+        { url: 'b', publicID: 'b', alt: null, sortOrder: 0 },
+        { url: 'a', publicID: 'a', alt: null, sortOrder: 1 },
+        { url: 'c', publicID: 'c', alt: null, sortOrder: 2 },
+      ]);
+      expect(product.update).toHaveBeenCalledWith({
+        where: { id: 'p1' },
+        data: { images: { set: images } },
+      });
+
+      product.update.mockClear();
+      await expect(
+        service.setCoverImage('p1', 'khong-co'),
+      ).rejects.toBeInstanceOf(NotFoundException);
+      expect(product.update).not.toHaveBeenCalled();
+    });
+
     it('BUG-08: ghi ảnh bị xung đột (P2034) thì đọc lại và chạy lại', async () => {
       const conflict = new Prisma.PrismaClientKnownRequestError('conflict', {
         code: 'P2034',

@@ -191,7 +191,9 @@ function CollectionForm({
         />
 
         <Field data-invalid={!!errors.name}>
-          <FieldLabel htmlFor='collection-name'>Tên bộ sưu tập</FieldLabel>
+          <FieldLabel htmlFor='collection-name' required>
+            Tên bộ sưu tập
+          </FieldLabel>
           <Input
             id='collection-name'
             autoFocus
@@ -203,13 +205,8 @@ function CollectionForm({
         </Field>
 
         <Field data-invalid={!!errors.slug}>
-          <FieldLabel htmlFor='collection-slug'>
+          <FieldLabel htmlFor='collection-slug' required={!!editing}>
             Slug
-            {!editing && (
-              <span className='font-normal text-muted-foreground'>
-                (không bắt buộc)
-              </span>
-            )}
           </FieldLabel>
           <Input
             id='collection-slug'
@@ -231,12 +228,7 @@ function CollectionForm({
         </Field>
 
         <Field data-invalid={!!errors.description}>
-          <FieldLabel htmlFor='collection-description'>
-            Mô tả
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='collection-description'>Mô tả</FieldLabel>
           <Textarea
             id='collection-description'
             rows={3}
@@ -280,7 +272,9 @@ function CollectionForm({
         </div>
 
         <Field data-invalid={!!errors.sortOrder}>
-          <FieldLabel htmlFor='collection-sort'>Thứ tự</FieldLabel>
+          <FieldLabel htmlFor='collection-sort' required>
+            Thứ tự
+          </FieldLabel>
           <NumberInput
             id='collection-sort'
             min={0}

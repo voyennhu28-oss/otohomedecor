@@ -25,4 +25,5 @@
 ## `src/app/product-images/product-images.service.ts`
 
 - **ProductImagesService › upload**: Upload lên Cloudinary rồi thêm vào cuối danh sách ảnh của product (tất cả hoặc không).
+- **ProductImagesService › setCover**: Ảnh bìa = ảnh đầu mảng `images`. Đưa ảnh lên đầu và đánh lại `sortOrder` từ 0 (`ProductsService.setCoverImage`), để thứ tự mảng và `sortOrder` luôn khớp: giỏ hàng / checkout lấy `images[0]`, FE sắp theo `sortOrder`. Không thêm field `isCover` để khỏi phải giữ đồng bộ 2 nguồn.
 - **ProductImagesService › remove**: Bỏ ảnh khỏi product, rồi xóa trên Cloudinary (lỗi Cloudinary chỉ ghi log, không chặn).

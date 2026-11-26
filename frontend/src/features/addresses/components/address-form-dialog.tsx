@@ -129,7 +129,9 @@ export function AddressFormDialog({
           <FieldGroup className='gap-4'>
             <div className='grid gap-4 sm:grid-cols-2'>
               <Field data-invalid={!!errors.fullName}>
-                <FieldLabel htmlFor='addr-fullName'>Người nhận</FieldLabel>
+                <FieldLabel htmlFor='addr-fullName' required>
+                  Người nhận
+                </FieldLabel>
                 <Input
                   id='addr-fullName'
                   placeholder='Nguyễn Văn An'
@@ -140,7 +142,9 @@ export function AddressFormDialog({
               </Field>
 
               <Field data-invalid={!!errors.phone}>
-                <FieldLabel htmlFor='addr-phone'>Số điện thoại</FieldLabel>
+                <FieldLabel htmlFor='addr-phone' required>
+                  Số điện thoại
+                </FieldLabel>
                 <Input
                   id='addr-phone'
                   type='tel'
@@ -154,7 +158,9 @@ export function AddressFormDialog({
             </div>
 
             <Field data-invalid={!!errors.province}>
-              <FieldLabel htmlFor='addr-province'>Tỉnh / Thành phố</FieldLabel>
+              <FieldLabel htmlFor='addr-province' required>
+                Tỉnh / Thành phố
+              </FieldLabel>
               <NativeSelect
                 id='addr-province'
                 aria-invalid={!!errors.province}
@@ -184,9 +190,7 @@ export function AddressFormDialog({
 
             <div className='grid gap-4 sm:grid-cols-2'>
               <Field data-invalid={!!errors.district}>
-                <FieldLabel htmlFor='addr-district'>
-                  Quận / Huyện (tùy chọn)
-                </FieldLabel>
+                <FieldLabel htmlFor='addr-district'>Quận / Huyện</FieldLabel>
                 <Input
                   id='addr-district'
                   placeholder='Quận 1'
@@ -197,7 +201,9 @@ export function AddressFormDialog({
               </Field>
 
               <Field data-invalid={!!errors.ward}>
-                <FieldLabel htmlFor='addr-ward'>Phường / Xã</FieldLabel>
+                <FieldLabel htmlFor='addr-ward' required>
+                  Phường / Xã
+                </FieldLabel>
                 <Input
                   id='addr-ward'
                   placeholder='Phường Bến Thành'
@@ -209,7 +215,9 @@ export function AddressFormDialog({
             </div>
 
             <Field data-invalid={!!errors.street}>
-              <FieldLabel htmlFor='addr-street'>Số nhà, tên đường</FieldLabel>
+              <FieldLabel htmlFor='addr-street' required>
+                Số nhà, tên đường
+              </FieldLabel>
               <Input
                 id='addr-street'
                 placeholder='12 Lê Lợi'

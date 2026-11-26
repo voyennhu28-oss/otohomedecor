@@ -53,7 +53,9 @@ export function SignUpForm() {
     >
       <FieldGroup className='gap-6'>
         <Field data-invalid={!!errors.fullName}>
-          <FieldLabel htmlFor='fullName'>Họ và tên</FieldLabel>
+          <FieldLabel htmlFor='fullName' required>
+            Họ và tên
+          </FieldLabel>
           <Input
             id='fullName'
             autoComplete='name'
@@ -65,7 +67,9 @@ export function SignUpForm() {
         </Field>
 
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor='email'>Email</FieldLabel>
+          <FieldLabel htmlFor='email' required>
+            Email
+          </FieldLabel>
           <Input
             id='email'
             type='email'
@@ -79,12 +83,7 @@ export function SignUpForm() {
         </Field>
 
         <Field data-invalid={!!errors.phone}>
-          <FieldLabel htmlFor='phone'>
-            Số điện thoại
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          </FieldLabel>
+          <FieldLabel htmlFor='phone'>Số điện thoại</FieldLabel>
           <Input
             id='phone'
             type='tel'
@@ -105,7 +104,9 @@ export function SignUpForm() {
         </Field>
 
         <Field data-invalid={!!errors.password}>
-          <FieldLabel htmlFor='password'>Mật khẩu</FieldLabel>
+          <FieldLabel htmlFor='password' required>
+            Mật khẩu
+          </FieldLabel>
           <PasswordInput
             id='password'
             autoComplete='new-password'

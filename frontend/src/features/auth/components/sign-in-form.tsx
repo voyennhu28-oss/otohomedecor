@@ -45,7 +45,9 @@ export function SignInForm() {
     >
       <FieldGroup className='gap-6'>
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor='email'>Email</FieldLabel>
+          <FieldLabel htmlFor='email' required>
+            Email
+          </FieldLabel>
           <Input
             id='email'
             type='email'
@@ -60,7 +62,9 @@ export function SignInForm() {
 
         <Field data-invalid={!!errors.password}>
           <div className='flex items-baseline justify-between gap-4'>
-            <FieldLabel htmlFor='password'>Mật khẩu</FieldLabel>
+            <FieldLabel htmlFor='password' required>
+              Mật khẩu
+            </FieldLabel>
             <Link
               href='/forgot-password'
               className='text-sm text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:underline'

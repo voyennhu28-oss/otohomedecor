@@ -510,6 +510,17 @@ export class ProductsService extends PrismaBaseService<'product'> {
     });
   }
 
+  setCoverImage(productID: string, publicID: string) {
+    return this.updateImages(productID, (current) => {
+      const ordered = [...current].sort((a, b) => a.sortOrder - b.sortOrder);
+      const cover = ordered.find((img) => img.publicID === publicID);
+      if (!cover) throw new NotFoundException('Sản phẩm không có ảnh này');
+      return [cover, ...ordered.filter((img) => img !== cover)].map(
+        (img, sortOrder) => ({ ...img, sortOrder }),
+      );
+    });
+  }
+
   private async resolveScope(
     categorySlug?: string,
     collectionSlug?: string,

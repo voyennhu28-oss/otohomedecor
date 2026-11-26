@@ -448,7 +448,7 @@ export function CheckoutManager() {
 
             <div className='flex flex-col gap-2'>
               <label htmlFor='order-note' className='text-sm font-medium'>
-                Ghi chú cho cửa hàng (tùy chọn)
+                Ghi chú cho cửa hàng
               </label>
               <Textarea
                 id='order-note'

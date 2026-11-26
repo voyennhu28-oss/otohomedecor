@@ -49,7 +49,9 @@ export function ProductBasicSection({ mode }: { mode: 'create' | 'edit' }) {
   return (
     <FormSection title='Thông tin cơ bản'>
       <Field data-invalid={!!errors.name}>
-        <FieldLabel htmlFor='product-name'>Tên sản phẩm</FieldLabel>
+        <FieldLabel htmlFor='product-name' required>
+          Tên sản phẩm
+        </FieldLabel>
         <Input
           id='product-name'
           placeholder='vd: Đèn vỏ sò điệp treo trần'
@@ -60,13 +62,8 @@ export function ProductBasicSection({ mode }: { mode: 'create' | 'edit' }) {
       </Field>
 
       <Field data-invalid={!!errors.slug}>
-        <FieldLabel htmlFor='product-slug'>
+        <FieldLabel htmlFor='product-slug' required={mode !== 'create'}>
           Slug
-          {mode === 'create' && (
-            <span className='font-normal text-muted-foreground'>
-              (không bắt buộc)
-            </span>
-          )}
         </FieldLabel>
         <Input
           id='product-slug'
@@ -91,12 +88,7 @@ export function ProductBasicSection({ mode }: { mode: 'create' | 'edit' }) {
       </Field>
 
       <Field data-invalid={!!errors.shortDescription}>
-        <FieldLabel htmlFor='product-short'>
-          Mô tả ngắn
-          <span className='font-normal text-muted-foreground'>
-            (không bắt buộc)
-          </span>
-        </FieldLabel>
+        <FieldLabel htmlFor='product-short'>Mô tả ngắn</FieldLabel>
         <Textarea
           id='product-short'
           rows={2}
@@ -108,12 +100,7 @@ export function ProductBasicSection({ mode }: { mode: 'create' | 'edit' }) {
       </Field>
 
       <Field data-invalid={!!errors.description}>
-        <FieldLabel htmlFor='product-description'>
-          Mô tả chi tiết
-          <span className='font-normal text-muted-foreground'>
-            (không bắt buộc)
-          </span>
-        </FieldLabel>
+        <FieldLabel htmlFor='product-description'>Mô tả chi tiết</FieldLabel>
         <Textarea
           id='product-description'
           rows={8}
@@ -220,7 +207,9 @@ export function ProductClassificationSection() {
   return (
     <FormSection title='Phân loại' description='Dùng cho bộ lọc ở cửa hàng.'>
       <Field data-invalid={!!errors.categoryID}>
-        <FieldLabel htmlFor='product-category'>Danh mục</FieldLabel>
+        <FieldLabel htmlFor='product-category' required>
+          Danh mục
+        </FieldLabel>
         <NativeSelect
           id='product-category'
           className={selectClass}
@@ -383,7 +372,9 @@ export function ProductSalesSection() {
       />
       {allowBackorder && (
         <Field data-invalid={!!errors.leadTimeDays}>
-          <FieldLabel htmlFor='product-lead-time'>Thời gian làm</FieldLabel>
+          <FieldLabel htmlFor='product-lead-time' required>
+            Thời gian làm
+          </FieldLabel>
           <NumberInput
             id='product-lead-time'
             min={0}
@@ -419,7 +410,9 @@ export function ProductSalesSection() {
       />
       {requiresAssembly && (
         <Field data-invalid={!!errors.assemblyFee}>
-          <FieldLabel htmlFor='product-assembly-fee'>Phí lắp đặt</FieldLabel>
+          <FieldLabel htmlFor='product-assembly-fee' required>
+            Phí lắp đặt
+          </FieldLabel>
           <NumberInput
             id='product-assembly-fee'
             min={0}
@@ -440,7 +433,9 @@ export function ProductSalesSection() {
       )}
 
       <Field data-invalid={!!errors.warrantyMonths}>
-        <FieldLabel htmlFor='product-warranty'>Bảo hành</FieldLabel>
+        <FieldLabel htmlFor='product-warranty' required>
+          Bảo hành
+        </FieldLabel>
         <NumberInput
           id='product-warranty'
           min={0}
