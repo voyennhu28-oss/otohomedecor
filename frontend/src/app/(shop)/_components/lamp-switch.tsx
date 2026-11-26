@@ -1,15 +1,19 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 
-import { LampGlow } from '@/components/lamp-glow';
 import { SectionTitle } from '@/components/section-title';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
-import { ImagePlaceholder } from '@/components/image-placeholder';
+import type { LampPhotos } from './lamp-photos';
 
-export function LampSwitch() {
+const PHOTO_SIZES = '(min-width: 768px) 45vw, 100vw';
+const FADE =
+  'object-cover transition-[opacity,filter] duration-500 motion-reduce:transition-none';
+
+export function LampSwitch({ photos }: { photos: LampPhotos }) {
   const [on, setOn] = useState(false);
 
   return (
@@ -48,29 +52,42 @@ export function LampSwitch() {
           </Button>
         </div>
 
-        <div className='relative aspect-4/5 overflow-hidden rounded-lg md:col-span-6 md:col-start-7'>
-          <ImagePlaceholder
-            label='Ảnh đèn lúc tắt, ánh sáng ban ngày'
-            tone='mid'
-            className={cn(
-              'absolute inset-0 h-full transition-opacity duration-500 motion-reduce:transition-none',
-              on ? 'opacity-0' : 'opacity-100',
-            )}
-          />
-          <div
-            role='img'
-            aria-label='Ảnh đèn lúc bật trong phòng tối'
-            aria-hidden={!on}
-            className={cn(
-              'absolute inset-0 overflow-hidden bg-background/5 transition-opacity duration-500 motion-reduce:transition-none',
-              on ? 'opacity-100' : 'opacity-0',
-            )}
-          >
-            <LampGlow />
-            <span className='absolute bottom-3 left-3 text-xs text-background/60'>
-              Ảnh đèn lúc bật trong phòng tối
-            </span>
-          </div>
+        <div className='relative aspect-3/4 overflow-hidden rounded-lg bg-secondary md:col-span-5 md:col-start-8'>
+          {photos.off ? (
+            <>
+              <Image
+                src={photos.off}
+                alt='Đèn vỏ sò lúc tắt, vân vỏ và màu ngà tự nhiên'
+                fill
+                sizes={PHOTO_SIZES}
+                aria-hidden={on}
+                className={cn(FADE, on ? 'opacity-0' : 'opacity-100')}
+              />
+              <Image
+                src={photos.on}
+                alt='Đèn vỏ sò lúc bật, ánh sáng ấm xuyên qua từng lớp vỏ'
+                fill
+                sizes={PHOTO_SIZES}
+                aria-hidden={!on}
+                className={cn(FADE, on ? 'opacity-100' : 'opacity-0')}
+              />
+            </>
+          ) : (
+            <Image
+              src={photos.on}
+              alt={
+                on
+                  ? 'Đèn vỏ sò lúc bật, ánh sáng ấm xuyên qua từng lớp vỏ'
+                  : 'Đèn vỏ sò ghép từ nhiều lớp vỏ sò và ngọc trai trên đế gỗ'
+              }
+              fill
+              sizes={PHOTO_SIZES}
+              className={cn(
+                FADE,
+                !on && 'brightness-[0.97] contrast-[0.95] saturate-[0.35]',
+              )}
+            />
+          )}
         </div>
       </div>
     </section>

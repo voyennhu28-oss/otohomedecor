@@ -3,6 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import Link from 'next/link';
 
 import { RemoteImage } from '@/components/remote-image';
+import { SHOWCASE_LIMIT } from '@/features/catalog/showcase';
 import type { PublicCollection } from '@/features/collections/types';
 import { cn } from '@/lib/utils';
 
@@ -13,20 +14,32 @@ export function CollectionShowcase({
 }: {
   collections: PublicCollection[];
 }) {
-  const [lead, ...rest] = collections;
+  const [lead, ...rest] = collections.slice(0, SHOWCASE_LIMIT);
   if (!lead) return null;
+  const leadOnTop = rest.length === 0 || rest.length >= 3;
 
   return (
     <ul className='grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-10'>
-      <li className='reveal md:col-span-2 lg:col-span-7 lg:row-span-2'>
-        <CollectionCard collection={lead} featured />
+      <li
+        className={cn(
+          'reveal md:col-span-2',
+          leadOnTop ? 'lg:col-span-12' : 'lg:col-span-7 lg:row-span-2',
+        )}
+      >
+        <CollectionCard
+          collection={lead}
+          featured
+          layout={leadOnTop ? 'wide' : 'stretch'}
+        />
       </li>
       {rest.map((collection, index) => (
         <li
           key={collection.id}
           className={cn(
-            'reveal lg:col-span-5',
+            'reveal',
+            rest.length >= 3 ? 'lg:col-span-4' : 'lg:col-span-5',
             rest.length === 1 && 'lg:row-span-2',
+            rest.length >= 3 && index === 2 && 'md:col-span-2 lg:col-span-4',
           )}
           style={{ '--reveal-delay': (index + 1) * 8 } as React.CSSProperties}
         >
@@ -37,12 +50,20 @@ export function CollectionShowcase({
   );
 }
 
+const FRAME = {
+  stretch: 'aspect-4/3 lg:aspect-auto lg:min-h-80 lg:flex-1',
+  wide: 'aspect-4/3 lg:aspect-21/9',
+  card: 'aspect-video',
+} as const;
+
 function CollectionCard({
   collection,
   featured = false,
+  layout = 'card',
 }: {
   collection: PublicCollection;
   featured?: boolean;
+  layout?: keyof typeof FRAME;
 }) {
   return (
     <Link
@@ -52,7 +73,7 @@ function CollectionCard({
       <div
         className={cn(
           'relative overflow-hidden rounded-lg bg-secondary/60',
-          featured ? 'aspect-4/3 lg:aspect-auto lg:flex-1' : 'aspect-16/9',
+          FRAME[layout],
         )}
       >
         {collection.image ? (
@@ -60,9 +81,11 @@ function CollectionCard({
             src={collection.image.url}
             alt={collection.image.alt ?? `Bộ sưu tập ${collection.name}`}
             sizes={
-              featured
-                ? '(min-width: 1024px) 55vw, 100vw'
-                : '(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw'
+              layout === 'wide'
+                ? '(min-width: 1536px) 1488px, 100vw'
+                : featured
+                  ? '(min-width: 1024px) 55vw, 100vw'
+                  : '(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw'
             }
             className='object-cover transition-transform duration-1200 ease-soft group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100'
           />

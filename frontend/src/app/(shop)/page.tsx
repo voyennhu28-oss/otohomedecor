@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { SectionTitle } from '@/components/section-title';
 
 import { ArrowLink } from './_components/arrow-link';
+import { CommunityBanner } from './_components/community-banner';
 import { CtaLink } from './_components/cta-link';
 import {
   CollectionsSection,
@@ -12,7 +13,7 @@ import {
   FeaturedProducts,
   FeaturedProductsSkeleton,
 } from './_components/home-sections';
-import { ImagePlaceholder } from '@/components/image-placeholder';
+import { getLampPhotos } from './_components/lamp-photos';
 import { LampSwitch } from './_components/lamp-switch';
 import { Marquee } from './_components/marquee';
 import { MAKING_STEPS } from './_components/making-steps';
@@ -24,9 +25,24 @@ export const metadata: Metadata = {
 };
 
 const SHELLS = [
-  { name: 'Sò điệp', photo: 'Ảnh cận: vỏ sò điệp xếp lớp' },
-  { name: 'Vỏ ốc', photo: 'Ảnh cận: vỏ ốc xoắn dưới ánh đèn' },
-  { name: 'Xà cừ', photo: 'Ảnh cận: mảnh xà cừ ánh cầu vồng' },
+  {
+    name: 'Sò điệp',
+    src: '/images/vo-so-diep.png',
+    alt: 'Vỏ sò điệp trắng có gân tỏa ra như nan quạt, viền vàng nâu',
+    fit: 'object-contain p-[10%]',
+  },
+  {
+    name: 'Vỏ ốc',
+    src: '/images/vo-oc.jpg',
+    alt: 'Vỏ ốc xoắn vân nâu nằm trên bãi cát giữa bọt sóng',
+    fit: 'object-cover',
+  },
+  {
+    name: 'Xà cừ',
+    src: '/images/vo-xa-cu.png',
+    alt: 'Hai vỏ ốc xà cừ xanh ngọc và trắng óng ánh trên khay gỗ',
+    fit: 'object-cover',
+  },
 ];
 
 const rise = (delay: number) => ({ animationDelay: `${delay}ms` });
@@ -76,7 +92,7 @@ export default function HomePage() {
       </section>
 
       <Marquee items={['OTHEo', 'nâng tầm không gian sống của bạn']} />
-      <LampSwitch />
+      <LampSwitch photos={getLampPhotos()} />
 
       <section
         aria-labelledby='noi-bat-title'
@@ -161,11 +177,15 @@ export default function HomePage() {
               className='flex reveal flex-col gap-4'
               style={{ '--reveal-delay': index * 8 } as React.CSSProperties}
             >
-              <ImagePlaceholder
-                label={shell.photo}
-                tone='deep'
-                className='aspect-4/5 rounded-lg'
-              />
+              <div className='relative aspect-square overflow-hidden rounded-lg bg-secondary'>
+                <Image
+                  src={shell.src}
+                  alt={shell.alt}
+                  fill
+                  sizes='(min-width: 1024px) 18vw, 33vw'
+                  className={shell.fit}
+                />
+              </div>
               <span className='border-b pb-4 text-center display-caps text-sm font-semibold sm:text-lg'>
                 {shell.name}
               </span>
@@ -195,6 +215,8 @@ export default function HomePage() {
           <ArrowLink href='/contact'>Liên hệ</ArrowLink>
         </div>
       </section>
+
+      <CommunityBanner />
     </>
   );
 }

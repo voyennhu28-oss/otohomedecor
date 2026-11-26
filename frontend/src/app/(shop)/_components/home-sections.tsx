@@ -53,7 +53,7 @@ export function FeaturedProductsSkeleton() {
 }
 
 export async function CollectionsSection() {
-  const collections = await getShowcaseCollections(4);
+  const collections = await getShowcaseCollections();
   if (!collections || collections.length === 0) return null;
 
   return (

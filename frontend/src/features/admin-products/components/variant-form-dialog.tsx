@@ -159,7 +159,11 @@ function VariantForm({
         </DialogHeader>
 
         <div className='no-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-5'>
-          <VariantFields idPrefix='variant-dialog' showStock={!editing} />
+          <VariantFields
+            idPrefix='variant-dialog'
+            showStock={!editing}
+            autoSku={!editing}
+          />
         </div>
 
         {errors.root?.server && (

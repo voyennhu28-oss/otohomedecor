@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { toSku } from '@/features/admin-products/sku';
 import { formatVND } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -34,14 +35,17 @@ type VariantFieldsProps = {
   prefix?: string;
   idPrefix: string;
   showStock?: boolean;
+  autoSku?: boolean;
 };
 
 export function VariantFields({
   prefix = '',
   idPrefix,
   showStock = true,
+  autoSku = true,
 }: VariantFieldsProps) {
-  const { register, control, formState } = useFormContext<FieldValues>();
+  const { register, control, formState, getValues, setValue } =
+    useFormContext<FieldValues>();
   const path = (name: string) => `${prefix}${name}`;
   const id = (name: string) => `${idPrefix}-${name}`;
   const error = (name: string) =>
@@ -52,6 +56,22 @@ export function VariantFields({
   }) as [number, number | null];
 
   const options = useFieldArray({ control, name: path('options') });
+
+  const nameField = register(path('name'));
+
+  const handleNameChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (autoSku) {
+      const sku = String(getValues(path('sku')) ?? '');
+      const previousName = String(getValues(path('name')) ?? '');
+      if (sku === '' || sku === toSku(previousName)) {
+        setValue(path('sku'), toSku(event.target.value), {
+          shouldDirty: true,
+          shouldValidate: formState.isSubmitted,
+        });
+      }
+    }
+    return nameField.onChange(event);
+  };
 
   return (
     <div className='flex flex-col gap-5'>
@@ -64,7 +84,8 @@ export function VariantFields({
             id={id('name')}
             placeholder='vd: Đèn sò điệp - Size M'
             aria-invalid={!!error('name')}
-            {...register(path('name'))}
+            {...nameField}
+            onChange={handleNameChange}
           />
           <FieldError errors={[error('name')]} />
         </Field>
@@ -78,9 +99,18 @@ export function VariantFields({
             placeholder='vd: DEN-SO-DIEP-M'
             className='font-mono text-[13px] uppercase'
             aria-invalid={!!error('sku')}
+            aria-describedby={id('sku-hint')}
             {...register(path('sku'))}
           />
-          <FieldError errors={[error('sku')]} />
+          {error('sku') ? (
+            <FieldError errors={[error('sku')]} />
+          ) : (
+            autoSku && (
+              <FieldDescription id={id('sku-hint')}>
+                Tự tạo từ tên, sửa được.
+              </FieldDescription>
+            )
+          )}
         </Field>
       </div>
 

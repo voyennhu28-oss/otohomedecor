@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-be-vietnam);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-cormorant);
+  --font-heading: var(--font-playfair);
   --animate-marquee: marquee 45s linear infinite;
   @keyframes marquee {
     to {
@@ -156,7 +156,7 @@
   h1,
   h2,
   h3 {
-    @apply font-heading font-medium;
+    @apply font-heading font-normal;
   }
 }
 
@@ -170,7 +170,7 @@
 }
 
 @utility display-caps {
-  font-family: var(--font-cormorant);
+  font-family: var(--font-playfair);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

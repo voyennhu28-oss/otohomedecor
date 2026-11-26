@@ -1,19 +1,15 @@
 import type { Metadata } from 'next';
-import {
-  Be_Vietnam_Pro,
-  Cormorant_Garamond,
-  Geist_Mono,
-} from 'next/font/google';
+import { Be_Vietnam_Pro, Geist_Mono, Playfair_Display } from 'next/font/google';
 
 import { Providers } from '@/components/providers';
 import { cn } from '@/lib/utils';
 
 import './globals.css';
 
-const cormorant = Cormorant_Garamond({
-  variable: '--font-cormorant',
+const playfair = Playfair_Display({
+  variable: '--font-playfair',
   subsets: ['latin', 'vietnamese'],
-  weight: ['500', '600'],
+  weight: ['400', '500'],
   style: ['normal', 'italic'],
 });
 
@@ -42,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang='vi'
       className={cn(
         'h-full font-sans antialiased',
-        cormorant.variable,
+        playfair.variable,
         beVietnam.variable,
         geistMono.variable,
       )}

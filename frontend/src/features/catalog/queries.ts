@@ -7,6 +7,7 @@ import { ApiError } from '@/lib/api-client';
 import { catalogService } from '@/services/catalog.service';
 
 import { type CatalogQuery, toProductListParams } from './product-query';
+import { pickShowcase, SHOWCASE_LIMIT } from './showcase';
 
 export const CATALOG_TAGS = {
   products: 'catalog:products',
@@ -36,8 +37,7 @@ async function fetchShowcaseCollections(limit: number) {
   try {
     const collections = await catalogService.collections();
     cacheLife('minutes');
-    const featured = collections.filter((collection) => collection.isFeatured);
-    return (featured.length > 0 ? featured : collections).slice(0, limit);
+    return pickShowcase(collections, limit);
   } catch {
     cacheLife('seconds');
     return null;
@@ -53,7 +53,7 @@ async function requestTimeOnFailure<T>(result: Promise<T | null>) {
 export const getFeaturedProducts = (limit = 8) =>
   requestTimeOnFailure(fetchFeaturedProducts(limit));
 
-export const getShowcaseCollections = (limit = 4) =>
+export const getShowcaseCollections = (limit = SHOWCASE_LIMIT) =>
   requestTimeOnFailure(fetchShowcaseCollections(limit));
 
 export async function getCatalogProducts(query: CatalogQuery) {

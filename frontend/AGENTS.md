@@ -136,11 +136,11 @@ src/
   - Bo góc: `--radius: 0.25rem`, mọi mức từ `rounded-lg` tới `rounded-4xl` đều bằng giá trị này (tối đa 4px). Ảnh sản phẩm và ảnh trong mục bo `rounded-lg`; ảnh hero tràn viền thì không bo. Nút gần vuông (`rounded-sm`). Không dùng nút hình viên thuốc (`rounded-full`) trừ avatar và badge tròn.
   - Màu: nền trắng, chữ gần đen ngả ấm (`foreground`), chữ phụ xám ấm (`muted-foreground`), mảng phụ màu cát nhạt (`secondary`, `muted`) cho nền ảnh, ô icon. Không có màu nhấn rực: ảnh sản phẩm và ánh đèn là điểm màu. Không thêm màu nhấn khi chưa hỏi người dùng.
   - Font (đều có tiếng Việt):
-    - `font-heading` = **Cormorant Garamond** (500/600, thường + nghiêng). Tiêu đề, tên sản phẩm, chữ trang trí. `h1`–`h3` tự dùng font này với `font-medium`. Viết thường kiểu câu; khi in hoa luôn giãn chữ bằng `display-caps` (giống "O T H E o" trong logo). Không dùng Cormorant cho chữ dưới 18px.
+    - `font-heading` = **Playfair Display** (nạp 400 + 500, thường + nghiêng; cùng họ font với tiêu đề banner "Dấu chân rùa"). Tiêu đề, tên sản phẩm, chữ trang trí. `h1`–`h3` tự dùng font này với `font-normal`. **Không in đậm chữ serif**: không nạp 600/700, nên `font-semibold` / `font-bold` trên chữ serif cũng chỉ ra 500. Viết thường kiểu câu; khi in hoa luôn giãn chữ bằng `display-caps` (giống "O T H E o" trong logo).
     - `font-sans` = **Be Vietnam Pro** (400/500/600) cho nội dung, form, nút, nhãn.
-    - Utility trong `globals.css`: `label-caps` = nhãn nhỏ in hoa giãn chữ (nút, eyebrow, tiêu đề cột footer), giống tagline logo. `display-caps` = chữ hoa Cormorant giãn rộng (cỡ chữ đặt riêng).
+    - Utility trong `globals.css`: `label-caps` = nhãn nhỏ in hoa giãn chữ (nút, eyebrow, tiêu đề cột footer), giống tagline logo. `display-caps` = chữ hoa Playfair giãn rộng (cỡ chữ đặt riêng).
     - Font mới **bắt buộc có bộ chữ tiếng Việt** (`subsets: ["latin", "vietnamese"]`). Không dùng Bebas Neue, Figtree hay font nào thiếu tiếng Việt (Cinzel, Marcellus tuy giống logo nhưng thiếu tiếng Việt).
-  - Tiêu đề mục ghép 2 cách viết của Cormorant: phần nghiêng + phần chữ hoa giãn rộng, vd "_Sản phẩm_ NỔI BẬT". Dùng component `SectionTitle` (`@/components/section-title`).
+  - Tiêu đề mục ghép 2 cách viết của Playfair: phần nghiêng + phần chữ hoa giãn rộng, vd "_Sản phẩm_ NỔI BẬT". Dùng component `SectionTitle` (`@/components/section-title`).
   - Nút chính: `CtaLink` (`(shop)/_components/cta-link.tsx`): cao 56–64px, chữ `label-caps` bên trái, mũi tên bên phải, nền tối (`solid`) hoặc viền (`outline`). Link phụ kiểu chữ + mũi tên (`ArrowLink`).
   - Bố cục:
     - Hero chia đôi (ảnh tràn nửa trái, chữ nửa phải).
