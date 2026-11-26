@@ -31,4 +31,7 @@ export const authService = {
     api.post<{ message: string }>('/auth/reset-password', body, {
       skipAuthRefresh: true,
     }),
+
+  changePassword: (body: { oldPassword: string; newPassword: string }) =>
+    api.patch<{ message: string }>('/auth/change-password', body),
 };

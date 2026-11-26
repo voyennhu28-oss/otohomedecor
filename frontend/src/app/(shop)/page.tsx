@@ -75,14 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Marquee
-        items={[
-          'Đèn trang trí vỏ sò',
-          'Ghép tay từng chiếc',
-          'Mỗi chiếc một vân vỏ',
-        ]}
-      />
-
+      <Marquee items={['OTHEo', 'nâng tầm không gian sống của bạn']} />
       <LampSwitch />
 
       <section

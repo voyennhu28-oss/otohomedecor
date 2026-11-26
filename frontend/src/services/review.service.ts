@@ -2,10 +2,13 @@ import type { ImageItem } from '@/features/products/types';
 import type {
   AdminReviewListItem,
   AdminReviewQuery,
+  CreateReviewInput,
   ProductReviewPage,
   ProductReviewQuery,
+  PublicReview,
   Review,
   ReviewStatus,
+  UpdateReviewInput,
 } from '@/features/reviews/types';
 import { api } from '@/lib/api-client';
 import { toQueryString } from '@/lib/query-string';
@@ -16,6 +19,25 @@ export const reviewService = {
     api.get<ProductReviewPage>(
       `/products/${productID}/reviews${toQueryString(query)}`,
       { skipAuthRefresh: true },
+    ),
+
+  create: (productID: string, body: CreateReviewInput) =>
+    api.post<PublicReview>(`/products/${productID}/reviews`, body),
+
+  update: (id: string, body: UpdateReviewInput) =>
+    api.patch<PublicReview>(`/reviews/${id}`, body),
+
+  remove: (id: string) => api.delete<{ id: string }>(`/reviews/${id}`),
+
+  uploadImages: (id: string, files: File[]) => {
+    const form = new FormData();
+    for (const file of files) form.append('files', file);
+    return api.post<ImageItem[]>(`/reviews/${id}/images`, form);
+  },
+
+  removeOwnImage: (id: string, publicID: string) =>
+    api.delete<ImageItem[]>(
+      `/reviews/${id}/images/${encodeURIComponent(publicID)}`,
     ),
 
   adminList: (query: AdminReviewQuery) =>

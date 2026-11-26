@@ -1,4 +1,8 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+
+import { Skeleton } from '@/components/ui/skeleton';
+import { MyOrderDetail } from '@/features/my-orders/components/my-order-detail';
 
 export const instant = false;
 
@@ -6,9 +10,17 @@ export const metadata: Metadata = { title: 'Chi tiết đơn hàng' };
 
 export default function OrderDetailPage() {
   return (
-    <section className='container mx-auto px-6 py-16'>
-      <h1 className='text-5xl font-medium'>Chi tiết đơn hàng</h1>
-      <p className='mt-4 text-muted-foreground'>GET /me/orders/:orderNumber.</p>
+    <section className='flex flex-col'>
+      <Suspense
+        fallback={
+          <div className='flex flex-col gap-6' role='status'>
+            <Skeleton className='h-12 w-64 rounded-sm' />
+            <Skeleton className='h-64 rounded-sm' />
+          </div>
+        }
+      >
+        <MyOrderDetail />
+      </Suspense>
     </section>
   );
 }

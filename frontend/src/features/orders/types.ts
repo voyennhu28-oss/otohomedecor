@@ -133,3 +133,22 @@ export type AdminPaymentQuery = {
   page?: number;
   itemPerPage?: number;
 };
+
+export type MyOrderListItem = Pick<
+  Order,
+  | 'id'
+  | 'orderNumber'
+  | 'items'
+  | 'total'
+  | 'status'
+  | 'paymentMethod'
+  | 'paymentStatus'
+  | 'expectedDeliveryAt'
+  | 'createdAt'
+>;
+
+export type MyOrderQuery = {
+  status?: OrderStatus;
+  page?: number;
+  itemPerPage?: number;
+};

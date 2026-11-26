@@ -9,6 +9,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { useMemo, useState } from 'react';
 
 import { useAddToCart } from '@/features/cart/hooks/use-add-to-cart';
+import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import type {
   ImageItem,
   ProductDetail,
@@ -245,6 +246,7 @@ export function ProductPurchase({
               className='transition-transform duration-500 ease-soft group-hover/add:-translate-y-0.5 motion-reduce:transition-none'
             />
           </button>
+          <WishlistButton productID={product.id} />
         </div>
 
         <dl className='grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 border-t pt-6 text-sm'>

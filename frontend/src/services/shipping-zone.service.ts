@@ -1,4 +1,5 @@
 import type {
+  ProvinceOption,
   ShippingZone,
   ShippingZoneInput,
   UpdateShippingZoneInput,
@@ -6,6 +7,11 @@ import type {
 import { api } from '@/lib/api-client';
 
 export const shippingZoneService = {
+  provinces: () =>
+    api.get<ProvinceOption[]>('/shipping-zones/provinces', {
+      skipAuthRefresh: true,
+    }),
+
   adminList: () => api.get<ShippingZone[]>('/admin/shipping-zones'),
 
   create: (body: ShippingZoneInput) =>

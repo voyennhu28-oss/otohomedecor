@@ -56,7 +56,7 @@ export async function ProductDetailView({
           className='mb-12 reveal md:mb-16'
         />
         <Suspense fallback={<Skeleton className='h-48 rounded-lg' />}>
-          <Reviews productID={product.id} />
+          <Reviews productID={product.id} productName={product.name} />
         </Suspense>
       </section>
 
@@ -195,9 +195,21 @@ function ProductStory({ product }: { product: ProductDetail }) {
   );
 }
 
-async function Reviews({ productID }: { productID: string }) {
+async function Reviews({
+  productID,
+  productName,
+}: {
+  productID: string;
+  productName: string;
+}) {
   const initial = await getFirstReviews(productID);
-  return <ProductReviews productID={productID} initial={initial} />;
+  return (
+    <ProductReviews
+      productID={productID}
+      productName={productName}
+      initial={initial}
+    />
+  );
 }
 
 async function RelatedProducts({ slug }: { slug: string }) {

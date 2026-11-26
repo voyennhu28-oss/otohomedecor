@@ -4,6 +4,8 @@ import type {
   AdminOrderFilter,
   AdminOrderListItem,
   AdminOrderQuery,
+  MyOrderListItem,
+  MyOrderQuery,
   Order,
 } from '@/features/orders/types';
 import { api } from '@/lib/api-client';
@@ -11,6 +13,18 @@ import { toQueryString } from '@/lib/query-string';
 import type { Page } from '@/types/api';
 
 export const orderService = {
+  myList: (query: MyOrderQuery) =>
+    api.get<Page<MyOrderListItem>>(`/me/orders${toQueryString(query)}`),
+
+  myDetail: (orderNumber: string) =>
+    api.get<Order>(`/me/orders/${encodeURIComponent(orderNumber)}`),
+
+  cancelMine: (orderNumber: string, reason?: string) =>
+    api.post<Order>(
+      `/me/orders/${encodeURIComponent(orderNumber)}/cancel`,
+      reason ? { reason } : {},
+    ),
+
   adminList: (query: AdminOrderQuery) =>
     api.get<Page<AdminOrderListItem>>(`/admin/orders${toQueryString(query)}`),
 

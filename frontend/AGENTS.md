@@ -91,7 +91,7 @@ src/
 - Lỗi: `{ errors: [{ message }], data: null, message: 'ERROR' }`. Hiện `errors[0].message` (bằng toast hoặc `setError` của form).
 - API có phân trang trả kèm `totalPages`, `totalItems`: xem đúng shape trong `../backend/src/common/utils/pagination-util` trước khi viết type.
 
-**Một client duy nhất**: mọi request đi qua `src/lib/api-client.ts`, không rải `fetch` khắp nơi. Base URL lấy từ `NEXT_PUBLIC_API_URL` (vd `http://localhost:5000/api`).
+**Một client duy nhất**: mọi request đi qua `src/lib/api-client.ts`, không rải `fetch` khắp nơi. Trên trình duyệt gọi `/api` (proxy qua `rewrites()` trong `next.config.ts`); trên server dùng trực tiếp `BACKEND_URL` (vd `http://localhost:5000/api`).
 
 **Auth bằng cookie httpOnly** (backend set): `accessToken` sống 15 phút, `refreshToken` sống 7 ngày (path `/api/auth`).
 
@@ -163,8 +163,8 @@ src/
 ## Biến môi trường
 
 - `.env` không commit (đã có trong `.gitignore`).
-- Biến dùng ở trình duyệt phải có tiền tố `NEXT_PUBLIC_` và **không bao giờ chứa secret**.
-- Hiện cần: `NEXT_PUBLIC_API_URL`.
+- Biến `BACKEND_URL` là biến server-only (không dùng `NEXT_PUBLIC_`), dùng cho Server Component và `rewrites()` trong `next.config.ts`.
+- Hiện cần: `BACKEND_URL`.
 
 ## Trước khi báo xong
 

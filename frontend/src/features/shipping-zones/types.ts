@@ -1,5 +1,10 @@
 import type { Province } from '@/constants/shipping';
 
+export type ProvinceOption = {
+  name: Province;
+  supported: boolean;
+};
+
 export type ShippingZone = {
   id: string;
   name: string;

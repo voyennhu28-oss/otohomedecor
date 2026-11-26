@@ -11,3 +11,15 @@ export type Address = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type AddressInput = {
+  fullName: string;
+  phone: string;
+  province: string;
+  district?: string | null;
+  ward: string;
+  street: string;
+  isDefault?: boolean;
+};
+
+export type UpdateAddressInput = Partial<Omit<AddressInput, 'isDefault'>>;

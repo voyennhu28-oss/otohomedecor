@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 import { ME_QUERY_KEY, useMe } from '@/features/auth/hooks/use-me';
+import { useCartUI } from '@/features/cart/cart-ui';
 import type { AddCartItemInput } from '@/features/cart/types';
 import { ApiError } from '@/lib/api-client';
 import { cartService } from '@/services/cart.service';
@@ -32,6 +33,7 @@ export function useAddToCart() {
       toast.success('Đã thêm vào giỏ', {
         description: `${label} × ${quantity}`,
       });
+      useCartUI.getState().openCart();
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 401) {

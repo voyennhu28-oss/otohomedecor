@@ -62,3 +62,14 @@ export type ProductReviewQuery = {
   page?: number;
   itemPerPage?: number;
 };
+
+export type CreateReviewInput = {
+  rating: number;
+  comment?: string;
+  orderID?: string;
+};
+
+export type UpdateReviewInput = {
+  rating?: number;
+  comment?: string | null;
+};

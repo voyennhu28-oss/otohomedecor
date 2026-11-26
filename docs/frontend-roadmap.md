@@ -13,7 +13,9 @@ Thứ tự admin theo phụ thuộc dữ liệu: có danh mục → có sản ph
 | 3 | Dashboard | 1 | Xong |
 | 4 | Khuyến mãi, vùng giao hàng | 10 | Xong |
 | 5 | Tài khoản, đánh giá | 8 | Xong |
-| 6+ | Shop | 45 | |
+| 6 | Giỏ hàng, wishlist, tài khoản, địa chỉ | 14 | Xong |
+| 7 | Checkout, thanh toán QR SePay, đơn hàng của tôi | 6 | Xong |
+| 8 | Đánh giá sản phẩm & ảnh đánh giá | 5 | Xong |
 
 ---
 
@@ -72,6 +74,17 @@ Tài liệu: 03 (phần admin), 15 (phần admin).
 ## GĐ 6+: Shop
 
 1. Danh mục, sản phẩm, bộ lọc, chi tiết, sản phẩm liên quan (Server Component, tốt cho SEO).
-2. Giỏ hàng (Sheet), wishlist, sổ địa chỉ, thông tin tài khoản, đổi mật khẩu.
-3. Checkout: preview → đặt hàng → màn hình QR SePay + poll trạng thái; đơn của tôi, hủy đơn `pending`.
-4. Viết / sửa đánh giá kèm ảnh (đơn đã giao).
+   - [x] Trang chủ: sản phẩm nổi bật + bộ sưu tập từ API.
+   - [x] `/products`: danh sách, bộ lọc theo `/products/filters`, danh mục, bộ sưu tập, tìm kiếm, sắp xếp, phân trang.
+   - [x] `/products/[slug]`: chi tiết, chọn variant, gallery, đánh giá, sản phẩm liên quan, thêm vào giỏ (`POST /me/cart/items`).
+2. Giỏ hàng (Sheet), wishlist, sổ địa chỉ, thông tin tài khoản, đổi mật khẩu (GĐ 6).
+   - [x] Giỏ hàng (`GET /me/cart`, `PATCH /me/cart/items/:variantID`, `DELETE /me/cart/items/:variantID`, `DELETE /me/cart`): badge trên header + `CartSheet` cập nhật số lượng, xóa dòng, xóa toàn bộ, cảnh báo trạng thái tồn kho.
+   - [x] Wishlist (`GET /me/wishlist`, `POST /me/wishlist/:productID`, `DELETE /me/wishlist/:productID`): nút tim trên trang chi tiết sản phẩm và trang `/account/wishlist`.
+   - [x] Tài khoản (`/account`): xem & sửa hồ sơ (`GET /me`, `PATCH /me`) và đổi mật khẩu (`PATCH /auth/change-password`).
+   - [x] Sổ địa chỉ (`/account/addresses`): danh sách 34 tỉnh kèm cờ hỗ trợ (`GET /shipping-zones/provinces`), CRUD địa chỉ và đặt mặc định (`GET/POST/PATCH/DELETE /me/addresses`, `PATCH /me/addresses/:id/default`).
+3. Checkout, thanh toán QR SePay, đơn của tôi (GĐ 7).
+   - [x] `/checkout`: chọn địa chỉ (hoặc thêm nhanh), tùy chọn lắp đặt, áp dụng mã giảm giá (`POST /checkout/preview`), chọn `cod` / `bank_transfer` và đặt hàng (`POST /checkout`).
+   - [x] `/account/orders`: lọc theo trạng thái, phân trang (`GET /me/orders`).
+   - [x] `/account/orders/[orderNumber]`: chi tiết đơn (`GET /me/orders/:orderNumber`), QR chuyển khoản SePay + đếm ngược + tự động poll trạng thái (`GET /me/orders/:orderNumber/payment`), hủy đơn `pending` (`POST /me/orders/:orderNumber/cancel`).
+4. Viết / sửa / xóa đánh giá kèm ảnh (GĐ 8).
+   - [x] Tạo / sửa / xóa đánh giá (`POST /products/:productID/reviews`, `PATCH /reviews/:id`, `DELETE /reviews/:id`) và upload / gỡ tối đa 5 ảnh (`POST /reviews/:id/images`, `DELETE /reviews/:id/images/:publicID`) trên đơn đã giao (`/account/orders/[orderNumber]`) và trang sản phẩm (`/products/[slug]`).
