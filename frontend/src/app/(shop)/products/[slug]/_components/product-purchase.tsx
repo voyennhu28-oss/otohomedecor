@@ -4,12 +4,15 @@ import {
   DeliveryTruck01Icon,
   MinusSignIcon,
   PlusSignIcon,
+  ReturnRequestIcon,
   ShoppingBag02Icon,
   Wallet01Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { RETURN_POLICY } from '@/constants/brand';
 import { useAddToCart } from '@/features/cart/hooks/use-add-to-cart';
 import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import type {
@@ -285,6 +288,25 @@ export function ProductPurchase({
             />
             Thanh toán khi nhận hàng (COD) hoặc chuyển khoản VietQR, xác nhận tự
             động.
+          </li>
+          <li className='flex items-start gap-2.5'>
+            <HugeiconsIcon
+              icon={ReturnRequestIcon}
+              size={18}
+              strokeWidth={1.5}
+              aria-hidden
+              className='mt-px shrink-0'
+            />
+            <span>
+              Vỡ khi vận chuyển: đổi trả trong {RETURN_POLICY.windowDays} ngày,
+              hoàn tiền hoặc đổi sản phẩm đồng giá.{' '}
+              <Link
+                href='/return-policy'
+                className='text-foreground underline underline-offset-4 hover:text-muted-foreground'
+              >
+                Xem chính sách
+              </Link>
+            </span>
           </li>
         </ul>
 

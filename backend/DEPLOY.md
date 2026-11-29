@@ -88,6 +88,6 @@ curl https://<service>.onrender.com/api/health
 # {"status":"ok","database":"up","uptimeSeconds":...}
 ```
 
-- Swagger ở `https://<service>.onrender.com/api` và đang công khai ở production. Nếu không muốn lộ danh sách API thì cần chặn lại.
+- Swagger **tắt ở production** (`NODE_ENV=production`): `https://<service>.onrender.com/api` trả 404. Muốn xem tài liệu API thì chạy backend ở local (`http://localhost:5000/api`).
 - Đặt thử 1 đơn COD và 1 đơn chuyển khoản, chuyển khoản số tiền nhỏ đúng nội dung, rồi xem log Render để chắc webhook về được và email đã gửi.
 - Đối soát giao dịch không tự khớp được: `GET /api/admin/payments?status=failed`.

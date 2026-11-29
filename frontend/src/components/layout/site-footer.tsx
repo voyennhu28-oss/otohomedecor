@@ -9,6 +9,7 @@ import { SHOP_NAV } from './nav-items';
 const SHOP_LINKS = [
   ...SHOP_NAV,
   { href: '/faq', label: 'Hướng dẫn & FAQ' },
+  { href: '/return-policy', label: 'Chính sách đổi trả' },
 ] as const;
 
 const ACCOUNT_LINKS = [

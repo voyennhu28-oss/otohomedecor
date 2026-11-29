@@ -4,7 +4,7 @@ export const STORE_INFO = {
   zalo: '',
   email: '',
   hours: '',
-  facebook: '',
+  facebook: 'https://www.facebook.com/OTo.homedecor.voso',
   instagram: '',
 } satisfies Record<string, string>;
 

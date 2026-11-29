@@ -50,6 +50,7 @@
 - **initApp › proxyHops**: là IP thật của khách (rate limit theo IP). KHÔNG bật khi không có proxy: client sẽ giả được IP.
 - **initApp › allowedOrigins**: FE_URL có thể chứa nhiều địa chỉ, cách nhau bằng dấu phẩy
 - **initApp**: Auth dùng cookie nên phải bật credentials, và khi đó origin KHÔNG được là '*'.
+- **initApp › initOpenAPI**: Swagger chỉ dựng khi `NODE_ENV !== 'production'` (local / test), để production không lộ danh sách endpoint và schema DTO. Đọc thẳng `process.env` vì `initApp` chạy trước khi lấy `ConfigService`; thiếu `NODE_ENV` thì coi là development (giống default trong `validate.env.ts`).
 
 ## `src/main.ts`
 

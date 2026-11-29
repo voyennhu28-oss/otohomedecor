@@ -265,6 +265,37 @@ export const LIGHTING_NOTE =
 export const PACKAGING_NOTE =
   'Mỗi sản phẩm được đóng gói với các lớp bảo vệ phù hợp nhằm hạn chế va chạm trong quá trình vận chuyển. Đèn được cố định trong hộp, các khoảng trống được chèn bảo vệ và tinh dầu được đặt riêng.';
 
+export const RETURN_POLICY = {
+  title: 'Chính sách đổi trả',
+  summary:
+    'Sản phẩm bị vỡ trong quá trình vận chuyển được đổi trả trong 3 ngày: hoàn tiền về tài khoản hoặc đổi sản phẩm đồng giá.',
+  windowDays: 3,
+  scope: 'Sản phẩm bị vỡ trong quá trình vận chuyển.',
+  evidence: 'Ảnh chụp và video quay lại tình trạng sản phẩm khi nhận hàng.',
+  options: [
+    'Hoàn tiền về tài khoản của bạn.',
+    'Đổi sang sản phẩm khác đồng giá.',
+  ],
+  steps: [
+    {
+      title: 'Kiểm tra khi nhận hàng',
+      note: 'Mở hộp và kiểm tra tình trạng đèn ngay khi nhận.',
+    },
+    {
+      title: 'Chụp ảnh và quay video',
+      note: 'Nếu sản phẩm bị vỡ, chụp ảnh và quay video lại tình trạng sản phẩm cùng hộp đựng.',
+    },
+    {
+      title: 'Nhắn fanpage trong 3 ngày',
+      note: 'Gửi ảnh, video kèm mã đơn hàng qua fanpage Facebook của O THE o trong vòng 3 ngày kể từ khi nhận hàng.',
+    },
+    {
+      title: 'Hoàn tiền hoặc đổi sản phẩm',
+      note: 'Sau khi xác nhận, bạn chọn nhận hoàn tiền về tài khoản hoặc đổi sang sản phẩm khác đồng giá.',
+    },
+  ],
+} as const;
+
 export const FAQS = [
   {
     question: 'Đèn O THE o được làm từ chất liệu gì?',
@@ -299,6 +330,11 @@ export const FAQS = [
     question: 'O THE o có nhận thiết kế riêng không?',
     answer:
       'Hãy nhắn cho cửa hàng ở trang Liên hệ, mô tả không gian và mong muốn của bạn để được tư vấn cụ thể.',
+  },
+  {
+    question: 'Đèn bị vỡ khi nhận hàng thì sao?',
+    answer:
+      'Chụp ảnh và quay video tình trạng sản phẩm, rồi nhắn fanpage Facebook của O THE o kèm mã đơn hàng trong vòng 3 ngày kể từ khi nhận. Bạn được chọn hoàn tiền về tài khoản hoặc đổi sản phẩm khác đồng giá.',
   },
   {
     question: 'Làm thế nào để vệ sinh đèn?',

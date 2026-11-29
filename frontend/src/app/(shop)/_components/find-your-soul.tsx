@@ -60,7 +60,7 @@ export function FindYourSoulView({ linked = {} }: { linked?: Linked }) {
                 href={href}
                 className='group flex h-full flex-col gap-5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4'
               >
-                <div className='relative aspect-4/5 overflow-hidden rounded-lg bg-secondary'>
+                <div className='relative aspect-4/3 overflow-hidden rounded-lg bg-secondary'>
                   {collection?.image ? (
                     <RemoteImage
                       src={collection.image.url}

@@ -151,15 +151,15 @@ function StoryBlock({
     >
       <div
         className={cn(
-          'relative aspect-4/5 reveal overflow-hidden rounded-lg bg-secondary lg:col-span-5',
-          index % 2 === 1 && 'lg:order-last lg:col-start-8',
+          'relative aspect-4/3 reveal overflow-hidden rounded-lg bg-secondary lg:col-span-7',
+          index % 2 === 1 && 'lg:order-last lg:col-start-6',
         )}
       >
         {collection?.image ? (
           <RemoteImage
             src={collection.image.url}
             alt={collection.image.alt ?? `Bộ sưu tập ${story.name}`}
-            sizes='(min-width: 1024px) 40vw, 100vw'
+            sizes='(min-width: 1024px) 55vw, 100vw'
             className='object-cover'
           />
         ) : (
@@ -172,8 +172,8 @@ function StoryBlock({
       </div>
       <div
         className={cn(
-          'flex reveal flex-col items-start gap-5 lg:col-span-6',
-          index % 2 === 0 && 'lg:col-start-7',
+          'flex reveal flex-col items-start gap-5 lg:col-span-5',
+          index % 2 === 0 && 'lg:col-start-8',
         )}
       >
         <p className='label-caps text-muted-foreground'>

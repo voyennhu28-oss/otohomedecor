@@ -2,6 +2,7 @@ import { Add01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import type { Metadata } from 'next';
 
+import { ArrowLink } from '@/app/(shop)/_components/arrow-link';
 import { CtaLink } from '@/app/(shop)/_components/cta-link';
 import { SectionTitle } from '@/components/section-title';
 import {
@@ -105,9 +106,14 @@ export default function FaqPage() {
         <h2 id='dong-goi-title' className='text-3xl lg:col-span-5'>
           Đóng gói
         </h2>
-        <p className='max-w-prose text-base leading-relaxed text-muted-foreground lg:col-span-6 lg:col-start-7'>
-          {PACKAGING_NOTE}
-        </p>
+        <div className='flex flex-col items-start gap-4 lg:col-span-6 lg:col-start-7'>
+          <p className='max-w-prose text-base leading-relaxed text-muted-foreground'>
+            {PACKAGING_NOTE}
+          </p>
+          <ArrowLink href='/return-policy'>
+            Vỡ khi vận chuyển? Xem chính sách đổi trả
+          </ArrowLink>
+        </div>
       </section>
 
       <section

@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -22,7 +23,7 @@ import { FormAlert } from '@/components/form-alert';
 import { PasswordInput } from './password-input';
 
 export function SignInForm() {
-  const onSuccess = useAuthSuccess();
+  const onAuthSuccess = useAuthSuccess();
   const form = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: '', password: '' },
@@ -31,7 +32,13 @@ export function SignInForm() {
 
   const signIn = useMutation({
     mutationFn: authService.signIn,
-    onSuccess,
+    onSuccess: (result) => {
+      const name = result.user.fullName?.trim();
+      toast.success(
+        name ? `Đăng nhập thành công. Chào ${name}!` : 'Đăng nhập thành công',
+      );
+      onAuthSuccess(result);
+    },
     onError: (error) => {
       setServerErrors(form.setError, error, { fields: ['email', 'password'] });
       form.resetField('password', { keepError: true });

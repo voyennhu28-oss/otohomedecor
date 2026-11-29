@@ -77,6 +77,7 @@ const initApp = (app: NestExpressApplication) => {
     APP_PREFIX = '/api',
     FE_URL = 'http://localhost:3000',
     TRUST_PROXY = '0',
+    NODE_ENV,
   } = process.env;
   const proxyHops = Number(TRUST_PROXY);
   if (proxyHops > 0) app.set('trust proxy', proxyHops);
@@ -84,7 +85,7 @@ const initApp = (app: NestExpressApplication) => {
   app.setGlobalPrefix(APP_PREFIX);
   app.enableCors({ origin: allowedOrigins, credentials: true });
   applyMiddlewares(app, allowedOrigins);
-  initOpenAPI(app);
+  if (NODE_ENV !== 'production') initOpenAPI(app);
   app.enableShutdownHooks();
   return app;
 };

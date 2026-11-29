@@ -34,7 +34,7 @@ Nội dung brief nằm ở `src/constants/brand.ts`. Đã dùng cho trang chủ,
 
 **Brief ghi "Cần xác nhận", chưa đưa lên web**
 
-- Chính sách đổi trả, bảo hành, vận chuyển, thời gian giao.
+- Chính sách bảo hành, vận chuyển, thời gian giao. Đổi trả đã chốt (29/11/2026) và có trang `/return-policy` (nội dung trong `RETURN_POLICY` ở `constants/brand.ts`): chỉ áp dụng hàng vỡ khi vận chuyển, báo qua fanpage Facebook kèm ảnh + video trong 3 ngày, hoàn tiền về tài khoản hoặc đổi sản phẩm đồng giá. Các trường hợp khác (đổi ý, lỗi LED, giao sai mẫu) chưa có quy định. Nút "Nhắn fanpage Facebook" chỉ hiện khi đã điền `STORE_INFO.facebook`, chưa có thì dẫn tới trang Liên hệ.
 - Giá dự kiến 380.000đ / 650.000đ (giá lấy từ biến thể ở admin).
 - Thời gian chế tác / đặt làm riêng.
 - Thông số đế B023 và thông số riêng từng SKU (công suất, nguồn điện, độ dài dây, kích thước). Muốn hiện thành bảng cần thêm field ở backend; hiện trang sản phẩm chỉ hiện thông số chung trong `GENERAL_SPECS`.
